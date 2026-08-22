@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kadir Shoes — Adımlarınıza Değer Katın</title>
+  <meta name="description" content="Kadir Shoes — el işçiliğiyle üretilen klasik, spor ve günlük ayakkabı modelleri." />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --ink: #1c1917;
+      --muted: #6b625a;
+      --accent: #8b4513;
+      --accent-soft: #f0e4d8;
+      --line: #e3d9cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .logo { font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    nav a {
+      margin-left: 24px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+    }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 88px 32px 64px;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 52px); margin: 0 0 16px; line-height: 1.15; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 30px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: #6f370f; }
+    section { max-width: 1080px; margin: 0 auto; padding: 56px 32px; }
+    h2 { font-size: 26px; margin: 0 0 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card .thumb {
+      height: 140px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .price { font-weight: 700; color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Kadir<span>Shoes</span></div>
+    <nav>
+      <a href="#urunler">Ürünler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Adımlarınıza değer katan ayakkabılar</h1>
+    <p>Gerçek deri, el işçiliği ve gün boyu konfor. Klasikten spora, her tarza uygun modeller Kadir Shoes'ta.</p>
+    <a class="btn" href="#urunler">Koleksiyonu Keşfet</a>
+  </div>
+
+  <section id="urunler">
+    <h2>Öne Çıkan Modeller</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">👞</div>
+        <h3>Klasik Deri</h3>
+        <p>Ofis ve özel günler için zamansız tasarım. 39–45 numara.</p>
+        <div class="price">2.450 ₺</div>
+      </article>
+      <article class="card">
+        <div class="thumb">👟</div>
+        <h3>Günlük Sneaker</h3>
+        <p>Hafif taban, nefes alan kumaş. Gün boyu rahat kullanım.</p>
+        <div class="price">1.890 ₺</div>
+      </article>
+      <article class="card">
+        <div class="thumb">🥾</div>
+        <h3>Kışlık Bot</h3>
+        <p>Su geçirmez deri ve kaymaz taban ile soğuk günlere hazır.</p>
+        <div class="price">3.150 ₺</div>
+      </article>
+      <article class="card">
+        <div class="thumb">🩴</div>
+        <h3>Yazlık Sandalet</h3>
+        <p>Ayarlanabilir bantlar, ortopedik iç taban.</p>
+        <div class="price">1.250 ₺</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="hakkimizda">
+    <h2>Hakkımızda</h2>
+    <p style="max-width:680px;color:var(--muted);">
+      Kadir Shoes, üç kuşaktır ayakkabı üreten bir aile atölyesinden doğdu. Her çift,
+      seçilmiş deriden başlayıp usta ellerde şekilleniyor. Amacımız basit: uzun ömürlü,
+      rahat ve dürüst fiyatlı ayakkabı.
+    </p>
+  </section>
+
+  <section id="iletisim">
+    <h2>İletişim</h2>
+    <p style="color:var(--muted);">
+      Mağaza: Merkez Mah. Ayakkabıcılar Cad. No: 12<br />
+      Telefon: 0 (___) ___ __ __<br />
+      E-posta: info@kadirshoes.com
+    </p>
+  </section>
+
+  <footer>© 2026 Kadir Shoes — Tüm hakları saklıdır.</footer>
+</body>
+</html>
