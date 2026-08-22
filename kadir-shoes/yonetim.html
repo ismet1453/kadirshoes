@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetim · Kadir Shoes</title>
+<link rel="icon" href="assets/kadir-shoes-logo.png">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./ks-data.js"></script>
+<script src="./support.js"></script>
+<script>
+/* Eksik dosya kontrolü. Bu dosyalar yoksa şablon ham HTML olarak kalır ve
+   butona basınca "doLogin is not defined" gibi anlaşılmaz bir hata verir.
+   Onun yerine ne eksik olduğunu açıkça söyleyelim. */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var eksik = [];
+    if (typeof window.React === 'undefined') eksik.push('vendor/react.production.min.js');
+    if (typeof window.ReactDOM === 'undefined') eksik.push('vendor/react-dom.production.min.js');
+    if (typeof window.KS === 'undefined') eksik.push('ks-data.js');
+    if (typeof window.__dcBoot === 'undefined') eksik.push('support.js');
+    if (!eksik.length) return;
+    document.body.innerHTML =
+      '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;' +
+      'background:#171A19;color:#F4F3EF;font:15px/1.7 Inter,system-ui,sans-serif;">' +
+      '<div style="max-width:440px;">' +
+      '<div style="font-size:18px;margin-bottom:14px;">Panel açılamadı — dosyalar eksik</div>' +
+      '<p style="color:#B7BDB9;margin:0 0 14px;">Bu dosyalar <b>yonetim.html</b> ile aynı klasörde değil:</p>' +
+      '<ul style="color:#D08A78;margin:0 0 18px;padding-left:20px;"><li>' + eksik.join('</li><li>') + '</li></ul>' +
+      '<p style="color:#B7BDB9;margin:0;">Klasör şöyle görünmeli:</p>' +
+      '<pre style="background:#1F2422;padding:14px;border-radius:8px;color:#8A918D;font-size:13px;overflow:auto;">' +
+      'kadir-shoes/\n  yonetim.html\n  index.html\n  ks-data.js\n  support.js\n  vercel.json\n  vendor/\n    react.production.min.js\n    react-dom.production.min.js\n  assets/\n    kadir-shoes-logo.png</pre>' +
+      '</div></div>';
+  }, 1500);
+});
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #EDECE7; color: #4B504E; font-family: Inter, "Helvetica Neue", Helvetica, system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+a { color: #171A19; text-decoration: none; }
+a:hover { color: #2E3331; }
+h1, h2, h3 { color: #171A19; font-weight: 500; }
+::selection { background: rgba(160,124,53,0.28); }
+:focus-visible { outline: 2px solid #A07C35; outline-offset: 2px; }
+input, button, select, textarea { font: inherit; color: inherit; }
+svg { flex: none; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #C9CCC8; border-radius: 99px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</helmet>
+
+<!-- ============ GİRİŞ ============ -->
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #171A19;">
+    <div style="width: 100%; max-width: 340px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 28px;">
+        <img src="assets/kadir-shoes-logo.png" alt="" style="height: 34px; width: auto; border-radius: 6px; display: block;">
+        <div>
+          <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #F4F3EF;">Yönetim</div>
+          <div style="font-size: 11px; color: #8A918D; margin-top: 2px;">Kadir Shoes</div>
+        </div>
+      </div>
+      <label style="display: block; font-size: 12px; color: #8A918D; margin-bottom: 8px;">Parola</label>
+      <input type="password" value="{{ passInput }}" onInput="{{ setPass }}" onKeyDown="{{ passKey }}" placeholder="••••••••" autocapitalize="none" autocorrect="off" autocomplete="current-password" spellcheck="false" style="width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(244,243,239,0.16); background: #1F2422; color: #F4F3EF; font-size: 15px;">
+      <div style="display: {{ loginErrShow }}; font-size: 12px; line-height: 1.7; color: #D08A78; margin-top: 9px;">Parola yanlış. Büyük/küçük harf ve baştaki boşluk artık önemli değil — yine de olmuyorsa aşağıdan sıfırlayın.</div>
+      <button type="button" onClick="{{ doLogin }}" style="width: 100%; min-height: 48px; margin-top: 14px; border-radius: 8px; border: 0; background: #A07C35; color: #FFFFFE; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s ease;" style-hover="background: #B58A45;">Giriş yap</button>
+      <button type="button" onClick="{{ doResetPass }}" style="display: {{ loginErrShow }}; width: 100%; min-height: 40px; margin-top: 9px; border-radius: 8px; border: 1px solid rgba(244,243,239,0.14); background: none; color: #8A918D; font-size: 12px; cursor: pointer;" style-hover="color: #F4F3EF;">Parolayı kadir2024 yap</button>
+      <div style="font-size: 11px; line-height: 1.8; color: #6E7571; margin-top: 22px;">Bu sayfa arama motorlarına kapalı. Parolayı Ayarlar bölümünden değiştirebilirsiniz. Sıfırlama ürünlere dokunmaz.</div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ PANEL ============ -->
+<sc-if value="{{ unlocked }}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 100vh; display: grid; grid-template-columns: {{ shellCols }}; background: #EDECE7;">
+
+  <aside style="display: {{ sidebarShow }}; flex-direction: column; gap: 4px; padding: 20px 14px; background: #171A19; position: sticky; top: 0; height: 100vh; overflow-y: auto;">
+    <div style="display: flex; align-items: center; gap: 11px; padding: 0 6px 20px;">
+      <img src="assets/kadir-shoes-logo.png" alt="Kadir Shoes" style="height: 30px; width: auto; border-radius: 5px; display: block;">
+      <div>
+        <div style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #F4F3EF;">Yönetim</div>
+        <div style="font-size: 11px; color: #8A918D; margin-top: 2px;">Kadir Shoes</div>
+      </div>
+    </div>
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+      <button type="button" onClick="{{ n.go }}" style="display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 7px; background: {{ n.bg }}; color: {{ n.color }}; font-size: 14px; text-align: left; cursor: pointer; transition: background 0.2s ease;" style-hover="background: rgba(244,243,239,0.08);">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: {{ n.dot }};"></span>{{ n.name }}
+        <span style="margin-left: auto; font-size: 12px; color: #6E7571;">{{ n.count }}</span>
+      </button>
+    </sc-for>
+
+    <div style="margin-top: auto; padding-top: 16px;">
+      <a href="index.html" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 12px; border-radius: 7px; color: #B7BDB9; font-size: 13px; transition: background 0.2s ease;" style-hover="background: rgba(244,243,239,0.08);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        Siteyi görüntüle
+      </a>
+      <button type="button" onClick="{{ doLogout }}" style="display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: #8A918D; font-size: 13px; text-align: left; cursor: pointer;" style-hover="background: rgba(244,243,239,0.08); color: #F4F3EF;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Çıkış
+      </button>
+      <div style="margin-top: 12px; padding: 12px; border-radius: 7px; background: rgba(244,243,239,0.05);">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #8A918D; margin-bottom: 7px;"><span>Depo</span><span>{{ storageText }}</span></div>
+        <div style="height: 3px; border-radius: 99px; background: rgba(244,243,239,0.12); overflow: hidden;">
+          <div style="height: 100%; width: {{ storagePct }}; background: {{ storageColor }};"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div style="min-width: 0;">
+    <header style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 0 clamp(16px, 3vw, 32px); height: 64px; background: rgba(237,236,231,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,26,25,0.09);">
+      <button type="button" onClick="{{ toggleNav }}" aria-label="Menü" style="display: {{ mobileOnly }}; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: -8px; background: none; border: 0; border-radius: 7px; color: #171A19; cursor: pointer;" style-hover="background: rgba(23,26,25,0.06);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </button>
+      <div style="min-width: 0;">
+        <div style="font-size: 16px; font-weight: 500; color: #171A19; letter-spacing: -0.01em;">{{ pageTitle }}</div>
+        <div style="font-size: 12px; color: #5F6663; margin-top: 1px;">{{ pageSub }}</div>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+        <button type="button" onClick="{{ newProduct }}" style="display: {{ addShow }}; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 7px; border: 0; background: #171A19; color: #F4F3EF; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; white-space: nowrap; transition: background 0.2s ease;" style-hover="background: #2E3331;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="5.5" x2="12" y2="18.5"></line><line x1="5.5" y1="12" x2="18.5" y2="12"></line></svg>Ürün ekle
+        </button>
+      </div>
+    </header>
+
+    <!-- bildirim -->
+    <div style="display: {{ noticeShow }}; margin: 12px clamp(16px, 3vw, 32px) 0; padding: 12px 15px; border-radius: 7px; border: 1px solid {{ noticeBorder }}; background: {{ noticeBg }}; color: {{ noticeFg }}; font-size: 13px; line-height: 1.6;">{{ noticeText }}</div>
+
+    <main style="padding: clamp(16px, 3vw, 30px) clamp(16px, 3vw, 32px) 60px;">
+
+      <!-- ---------- GENEL BAKIŞ ---------- -->
+      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+            <div style="padding: 18px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663;">{{ s.label }}</div>
+              <div style="font-size: 26px; font-weight: 500; color: #171A19; margin-top: 10px; letter-spacing: -0.02em;">{{ s.value }}</div>
+              <div style="font-size: 12px; color: #7E6026; margin-top: 6px;">{{ s.note }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 24px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
+          <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+            <div style="font-size: 13px; font-weight: 500; color: #171A19; margin-bottom: 14px;">Dikkat isteyen ürünler</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ lowStock }}" as="l" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 13px;">
+                  <span style="flex: 1; min-width: 0; color: #171A19; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ l.name }}</span>
+                  <span style="padding: 3px 8px; border-radius: 4px; background: {{ l.chipBg }}; color: {{ l.chipFg }}; font-size: 12px; white-space: nowrap;">{{ l.note }}</span>
+                  <button type="button" onClick="{{ l.edit }}" style="background: none; border: 0; padding: 0; font-size: 12px; color: #7E6026; cursor: pointer; white-space: nowrap;">Düzenle</button>
+                </div>
+              </sc-for>
+              <div style="display: {{ lowEmpty }}; font-size: 13px; color: #5F6663;">Her ürünün stoğu ve fotoğrafı yerinde.</div>
+            </div>
+          </div>
+          <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+            <div style="font-size: 13px; font-weight: 500; color: #171A19; margin-bottom: 14px;">Son siparişler</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ recentOrders }}" as="o" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 13px;">
+                  <span style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #5F6663;">{{ o.no }}</span>
+                  <span style="flex: 1; min-width: 0; color: #171A19; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ o.who }}</span>
+                  <span style="color: #171A19; white-space: nowrap;">{{ o.total }}</span>
+                  <span style="padding: 3px 9px; border-radius: 4px; background: {{ o.chipBg }}; color: {{ o.chipFg }}; font-size: 11px; white-space: nowrap;">{{ o.status }}</span>
+                </div>
+              </sc-for>
+              <div style="display: {{ ordersEmpty }}; font-size: 13px; color: #5F6663;">Henüz sipariş yok.</div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ---------- ÜRÜNLER ---------- -->
+      <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+          <input type="text" value="{{ query }}" onInput="{{ setQuery }}" placeholder="Ürün adı veya stok kodu ara" style="flex: 1 1 220px; min-height: 42px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FAF9F5; color: #171A19; font-size: 14px;">
+          <select value="{{ catFilter }}" onChange="{{ setCatFilter }}" aria-label="Kategori" style="min-height: 42px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FAF9F5; color: #171A19; font-size: 13px; cursor: pointer;">
+            <option value="">Tüm kategoriler</option>
+            <sc-for list="{{ catOptions }}" as="c" hint-placeholder-count="4">
+              <option value="{{ c.key }}">{{ c.name }}</option>
+            </sc-for>
+          </select>
+        </div>
+
+        <div style="border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: {{ rowCols }}; gap: 14px; padding: 12px 16px; border-bottom: 1px solid rgba(23,26,25,0.08); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5F6663;">
+            <span>Ürün</span>
+            <span style="display: {{ desktopOnlyInline }};">Kategori</span>
+            <span>Fiyat</span>
+            <span style="display: {{ desktopOnlyInline }};">Stok</span>
+            <span style="text-align: right;">Durum</span>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: {{ rowCols }}; gap: 14px; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(23,26,25,0.05);">
+              <button type="button" onClick="{{ r.edit }}" style="display: flex; align-items: center; gap: 12px; min-width: 0; background: none; border: 0; padding: 0; text-align: left; cursor: pointer;">
+                <span style="position: relative; flex: none; width: 40px; height: 40px; border-radius: 5px; overflow: hidden; background: linear-gradient(178deg, #E1E3DE 0%, #C6CAC6 100%);">
+                  <img src="{{ r.thumb }}" alt="" style="display: {{ r.thumbShow }}; width: 100%; height: 100%; object-fit: cover;">
+                </span>
+                <span style="min-width: 0;">
+                  <span style="display: block; font-size: 14px; color: #171A19; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.name }}</span>
+                  <span style="display: block; font-size: 11px; color: #5F6663; margin-top: 3px;">{{ r.sku }}</span>
+                </span>
+              </button>
+              <span style="display: {{ desktopOnlyInline }}; font-size: 13px; color: #4B504E;">{{ r.cat }}</span>
+              <span style="font-size: 14px; color: #171A19; white-space: nowrap;">{{ r.price }}<span style="display: block; font-size: 11px; color: #5F6663; text-decoration: line-through;">{{ r.old }}</span></span>
+              <span style="display: {{ desktopOnlyInline }}; font-size: 13px; color: {{ r.stockColor }};">{{ r.stock }}</span>
+              <span style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" onClick="{{ r.toggle }}" style="padding: 5px 10px; border-radius: 4px; border: 1px solid {{ r.statusBorder }}; background: {{ r.statusBg }}; color: {{ r.statusFg }}; font-size: 11px; cursor: pointer; white-space: nowrap;">{{ r.status }}</button>
+              </span>
+            </div>
+          </sc-for>
+          <div style="display: {{ rowsEmpty }}; padding: 44px 16px; text-align: center; font-size: 14px; color: #5F6663;">Eşleşen ürün yok. Aramayı temizleyin veya yeni ürün ekleyin.</div>
+        </div>
+      </sc-if>
+
+      <!-- ---------- ÜRÜN FORMU ---------- -->
+      <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; gap: 16px; grid-template-columns: {{ formCols }}; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 16px;">Ürün bilgisi</div>
+              <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));">
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663; grid-column: 1 / -1;">Ürün adı<input type="text" value="{{ f.name }}" onInput="{{ setName }}" placeholder="Nova El Dikişi Oxford" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Kategori<select value="{{ f.cat }}" onChange="{{ setCat }}" style="min-height: 46px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px; cursor: pointer;">
+                  <sc-for list="{{ catOptions }}" as="c" hint-placeholder-count="4">
+                    <option value="{{ c.key }}">{{ c.name }}</option>
+                  </sc-for>
+                </select></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Stok kodu (SKU)<input type="text" value="{{ f.sku }}" onInput="{{ setSku }}" placeholder="KS-OXF-001" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Satış fiyatı (TL)<input type="number" value="{{ f.price }}" onInput="{{ setPrice }}" placeholder="5490" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">İndirim öncesi fiyat (TL)<input type="number" value="{{ f.old }}" onInput="{{ setOld }}" placeholder="boş bırakılabilir" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Rozet<select value="{{ f.tag }}" onChange="{{ setTag }}" style="min-height: 46px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px; cursor: pointer;">
+                  <option value="">Rozet yok</option>
+                  <option value="Yeni">Yeni</option>
+                  <option value="Çok satan">Çok satan</option>
+                  <option value="Sınırlı">Sınırlı</option>
+                  <option value="İndirimde">İndirimde</option>
+                </select></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663; grid-column: 1 / -1;">Açıklama<textarea rows="4" value="{{ f.desc }}" onInput="{{ setDesc }}" placeholder="Malzeme, taban yapısı, kalıp bilgisi" style="padding: 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px; line-height: 1.6; resize: vertical;"></textarea></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663; grid-column: 1 / -1;">Teknik özellikler — her satıra bir madde<textarea rows="4" value="{{ f.specsText }}" onInput="{{ setSpecs }}" placeholder="Üst malzeme: tam tahıl dana derisi&#10;Taban: el dikişi deri&#10;Kalıp: normal" style="padding: 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px; line-height: 1.6; resize: vertical;"></textarea></label>
+              </div>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
+                <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663;">Numara ve stok</div>
+                <div style="font-size: 12px; color: #7E6026;">Toplam {{ f.stockTotal }} çift</div>
+              </div>
+              <div style="font-size: 12px; line-height: 1.6; color: #5F6663; margin-bottom: 14px;">Elinizdeki adedi yazın. 0 girerseniz o numara sitede üstü çizili çıkar. Boş bırakırsanız numara hiç görünmez.</div>
+              <div style="display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));">
+                <sc-for list="{{ sizeRows }}" as="s" hint-placeholder-count="10">
+                  <label style="display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 9px 6px; border: 1px solid {{ s.border }}; border-radius: 7px; background: {{ s.bg }};">
+                    <span style="font-size: 12px; color: #5F6663;">{{ s.n }}</span>
+                    <input type="number" min="0" value="{{ s.qty }}" onInput="{{ s.set }}" style="width: 100%; min-height: 34px; padding: 0 6px; border-radius: 5px; border: 1px solid rgba(23,26,25,0.12); background: #FFFFFE; color: #171A19; font-size: 14px; text-align: center;">
+                  </label>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 14px;">Renk seçenekleri</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                <sc-for list="{{ f.colors }}" as="c" hint-placeholder-count="2">
+                  <span style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 10px 7px 8px; border: 1px solid rgba(23,26,25,0.12); border-radius: 20px; background: #FFFFFE; font-size: 13px; color: #171A19;">
+                    <span style="width: 14px; height: 14px; border-radius: 50%; background: {{ c.hex }}; box-shadow: 0 0 0 1px rgba(23,26,25,0.14);"></span>{{ c.name }}
+                    <button type="button" onClick="{{ c.remove }}" aria-label="Rengi kaldır" style="width: 20px; height: 20px; margin-left: 2px; background: none; border: 0; border-radius: 50%; color: #5F6663; cursor: pointer; line-height: 1;">×</button>
+                  </span>
+                </sc-for>
+                <span style="display: {{ f.colorsEmpty }}; font-size: 13px; color: #5F6663; padding: 8px 0;">Renk eklenmedi — aşağıdan seçin.</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ colorPalette }}" as="c" hint-placeholder-count="6">
+                  <button type="button" onClick="{{ c.add }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px dashed rgba(23,26,25,0.2); border-radius: 20px; background: none; font-size: 12px; color: #5F6663; cursor: pointer;" style-hover="border-color: #A07C35; color: #171A19;">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: {{ c.hex }};"></span>{{ c.name }}
+                  </button>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(23,26,25,0.07);">
+                <input type="text" value="{{ customColorName }}" onInput="{{ setCustomColorName }}" placeholder="Renk adı" style="flex: 1 1 140px; min-height: 40px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 13px;">
+                <input type="color" value="{{ customColorHex }}" onInput="{{ setCustomColorHex }}" aria-label="Renk kodu" style="width: 46px; height: 40px; padding: 3px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; cursor: pointer;">
+                <button type="button" onClick="{{ addCustomColor }}" style="min-height: 40px; padding: 0 15px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.2); background: none; color: #171A19; font-size: 13px; cursor: pointer;" style-hover="border-color: #A07C35;">Rengi ekle</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; position: sticky; top: 80px;">
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 14px;">Yayın durumu</div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" onClick="{{ setActive }}" style="flex: 1; min-height: 42px; border-radius: 7px; border: 1px solid {{ activeBorder }}; background: {{ activeBg }}; color: {{ activeFg }}; font-size: 13px; cursor: pointer;">Yayında</button>
+                <button type="button" onClick="{{ setDraft }}" style="flex: 1; min-height: 42px; border-radius: 7px; border: 1px solid {{ draftBorder }}; background: {{ draftBg }}; color: {{ draftFg }}; font-size: 13px; cursor: pointer;">Taslak</button>
+              </div>
+              <div style="font-size: 12px; line-height: 1.6; color: #5F6663; margin-top: 12px;">{{ statusHint }}</div>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 6px;">Ürün fotoğrafları</div>
+              <div style="font-size: 12px; line-height: 1.6; color: #5F6663; margin-bottom: 14px;">Kutuya dokunup fotoğraf seçin. Kare (1:1), karlı veya koyu zeminde çekim en iyi sonucu verir. Fotoğraflar otomatik küçültülür.</div>
+              <div style="display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);">
+                <sc-for list="{{ photoSlots }}" as="p" hint-placeholder-count="4">
+                  <div style="position: relative; aspect-ratio: 1 / 1;">
+                    <label style="position: absolute; inset: 0; display: grid; place-items: center; border: 1px dashed {{ p.border }}; border-radius: 7px; background: linear-gradient(178deg, #E9EAE6 0%, #DBDED9 100%); overflow: hidden; cursor: pointer;">
+                      <img src="{{ p.src }}" alt="" style="display: {{ p.imgShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+                      <span style="display: {{ p.emptyShow }}; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #464C49; text-align: center; padding: 8px;">{{ p.label }}</span>
+                      <input type="file" accept="image/*" onChange="{{ p.upload }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                    </label>
+                    <button type="button" onClick="{{ p.clear }}" aria-label="Fotoğrafı kaldır" style="display: {{ p.imgShow }}; position: absolute; top: 6px; right: 6px; z-index: 2; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(23,26,25,0.72); color: #F4F3EF; font-size: 14px; line-height: 1; cursor: pointer;">×</button>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 9px;">
+              <button type="button" onClick="{{ save }}" style="min-height: 48px; border-radius: 7px; border: 0; background: #171A19; color: #F4F3EF; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; transition: background 0.2s ease;" style-hover="background: #2E3331;">Kaydet</button>
+              <button type="button" onClick="{{ cancel }}" style="min-height: 44px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: none; color: #5F6663; font-size: 13px; cursor: pointer;" style-hover="color: #171A19;">Vazgeç</button>
+              <button type="button" onClick="{{ remove }}" style="display: {{ deleteShow }}; min-height: 40px; border: 0; background: none; color: #8A4A3C; font-size: 12px; cursor: pointer;" style-hover="color: #6E3A2F;">Ürünü sil</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ---------- KATEGORİLER ---------- -->
+      <sc-if value="{{ isCats }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; gap: 16px; grid-template-columns: {{ formCols }}; align-items: start;">
+          <div style="border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5; overflow: hidden;">
+            <sc-for list="{{ catRows }}" as="c" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid rgba(23,26,25,0.05);">
+                <span style="width: 22px; height: 1px; background: #A07C35;"></span>
+                <span style="flex: 1; min-width: 0; font-size: 14px; color: #171A19;">{{ c.name }}</span>
+                <span style="font-size: 12px; color: #5F6663; white-space: nowrap;">{{ c.count }} ürün</span>
+                <button type="button" onClick="{{ c.remove }}" style="background: none; border: 0; padding: 0; font-size: 12px; color: #8A4A3C; cursor: pointer;">Sil</button>
+              </div>
+            </sc-for>
+            <div style="display: {{ catsEmpty }}; padding: 40px 16px; text-align: center; font-size: 14px; color: #5F6663;">Henüz kategori yok. Sağdan ilk kategoriyi ekleyin.</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+            <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 14px;">Yeni kategori</div>
+            <input type="text" value="{{ newCat }}" onInput="{{ setNewCat }}" onKeyDown="{{ catKey }}" placeholder="Örn. Chelsea Bot" style="width: 100%; min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;">
+            <button type="button" onClick="{{ addCat }}" style="width: 100%; min-height: 46px; margin-top: 10px; border-radius: 7px; border: 0; background: #171A19; color: #F4F3EF; font-size: 13px; font-weight: 500; cursor: pointer;" style-hover="background: #2E3331;">Kategori ekle</button>
+            <div style="font-size: 12px; line-height: 1.7; color: #5F6663; margin-top: 14px;">Kategori silmek ürünleri silmez; o ürünler kategorisiz kalır ve sitede yalnızca "Tüm ürünler" listesinde görünür.</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ---------- SİPARİŞLER ---------- -->
+      <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: {{ orderCols }}; gap: 14px; padding: 12px 16px; border-bottom: 1px solid rgba(23,26,25,0.08); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5F6663;">
+            <span>Sipariş</span>
+            <span>Müşteri</span>
+            <span style="display: {{ desktopOnlyInline }};">Ürün</span>
+            <span>Tutar</span>
+            <span style="text-align: right;">Durum</span>
+          </div>
+          <sc-for list="{{ orders }}" as="o" hint-placeholder-count="5">
+            <div style="border-bottom: 1px solid rgba(23,26,25,0.05);">
+              <div style="display: grid; grid-template-columns: {{ orderCols }}; gap: 14px; align-items: center; padding: 13px 16px; font-size: 13px;">
+                <button type="button" onClick="{{ o.open }}" style="background: none; border: 0; padding: 0; text-align: left; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #7E6026; cursor: pointer;">{{ o.no }}</button>
+                <span style="min-width: 0; color: #171A19; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ o.who }}</span>
+                <span style="display: {{ desktopOnlyInline }}; min-width: 0; color: #4B504E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ o.item }}</span>
+                <span style="color: #171A19; white-space: nowrap;">{{ o.total }}</span>
+                <span style="display: flex; justify-content: flex-end;">
+                  <select value="{{ o.status }}" onChange="{{ o.setStatus }}" aria-label="Durum" style="min-height: 34px; padding: 0 8px; border-radius: 5px; border: 1px solid rgba(23,26,25,0.14); background: {{ o.chipBg }}; color: {{ o.chipFg }}; font-size: 12px; cursor: pointer;">
+                    <option value="Yeni">Yeni</option>
+                    <option value="Hazırlanıyor">Hazırlanıyor</option>
+                    <option value="Kargoda">Kargoda</option>
+                    <option value="Teslim">Teslim</option>
+                    <option value="İptal">İptal</option>
+                  </select>
+                </span>
+              </div>
+              <div style="display: {{ o.detailShow }}; padding: 0 16px 16px; font-size: 13px; line-height: 1.8; color: #4B504E;">
+                <div style="padding: 14px 16px; border-radius: 7px; background: rgba(23,26,25,0.035);">
+                  <div style="color: #171A19; margin-bottom: 8px;">{{ o.dateText }}</div>
+                  <div>Telefon: {{ o.phone }}</div>
+                  <div>Adres: {{ o.addr }}</div>
+                  <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(23,26,25,0.08);">
+                    <sc-for list="{{ o.lines }}" as="l" hint-placeholder-count="2">
+                      <div style="display: flex; gap: 12px;"><span style="flex: 1;">{{ l.text }}</span><span>{{ l.money }}</span></div>
+                    </sc-for>
+                    <div style="display: {{ o.linesEmpty }}; color: #5F6663;">{{ o.item }}</div>
+                  </div>
+                  <button type="button" onClick="{{ o.remove }}" style="margin-top: 12px; background: none; border: 0; padding: 0; font-size: 12px; color: #8A4A3C; cursor: pointer;">Siparişi sil</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display: {{ ordersEmpty }}; padding: 44px 16px; text-align: center; font-size: 14px; color: #5F6663;">Henüz sipariş yok. Sitede bir sipariş tamamlandığında buraya düşer.</div>
+        </div>
+      </sc-if>
+
+      <!-- ---------- AYARLAR ---------- -->
+      <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; gap: 16px; grid-template-columns: {{ formCols }}; align-items: start;">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 16px;">Site üst şeridi</div>
+              <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Duyuru metni<input type="text" value="{{ st.barText }}" onInput="{{ setBarText }}" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+              <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <button type="button" onClick="{{ barOn }}" style="flex: 1; min-height: 42px; border-radius: 7px; border: 1px solid {{ barOnBorder }}; background: {{ barOnBg }}; color: {{ barOnFg }}; font-size: 13px; cursor: pointer;">Görünsün</button>
+                <button type="button" onClick="{{ barOff }}" style="flex: 1; min-height: 42px; border-radius: 7px; border: 1px solid {{ barOffBorder }}; background: {{ barOffBg }}; color: {{ barOffFg }}; font-size: 13px; cursor: pointer;">Gizli</button>
+              </div>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 16px;">Kargo</div>
+              <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));">
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Kargo ücreti (TL)<input type="number" value="{{ st.shipCost }}" onInput="{{ setShipCost }}" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Bu tutarın üzeri bedava (TL)<input type="number" value="{{ st.freeShipOver }}" onInput="{{ setFreeOver }}" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+              </div>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 16px;">İletişim</div>
+              <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));">
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">WhatsApp (ülke kodlu, sadece rakam)<input type="text" value="{{ st.whatsapp }}" onInput="{{ setWhatsapp }}" placeholder="905414842582" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Telefon<input type="text" value="{{ st.phone }}" onInput="{{ setPhone }}" placeholder="+905414842582" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Instagram kullanıcı adı<input type="text" value="{{ st.instagram }}" onInput="{{ setInstagram }}" placeholder="kadir.shoes" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+                <label style="display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: #5F6663;">Yönetim parolası<input type="text" value="{{ st.adminPass }}" onInput="{{ setAdminPass }}" style="min-height: 46px; padding: 0 13px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.14); background: #FFFFFE; color: #171A19; font-size: 14px;"></label>
+              </div>
+            </div>
+
+            <button type="button" onClick="{{ saveSettings }}" style="min-height: 48px; border-radius: 7px; border: 0; background: #171A19; color: #F4F3EF; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer;" style-hover="background: #2E3331;">Ayarları kaydet</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="padding: 20px; border: 1px solid rgba(23,26,25,0.08); border-radius: 8px; background: #FAF9F5;">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5F6663; margin-bottom: 10px;">Yedek</div>
+              <div style="font-size: 12px; line-height: 1.7; color: #5F6663; margin-bottom: 14px;">Veriler bu tarayıcıda saklanıyor. Tarayıcı verisini temizlerseniz ürünler gider — düzenli yedek indirin.</div>
+              <button type="button" onClick="{{ doExport }}" style="width: 100%; min-height: 44px; border-radius: 7px; border: 1px solid rgba(23,26,25,0.16); background: none; color: #171A19; font-size: 13px; cursor: pointer;" style-hover="border-color: #A07C35;">Yedeği indir</button>
+              <label style="display: block; position: relative; margin-top: 9px;">
+                <span style="display: grid; place-items: center; min-height: 44px; border-radius: 7px; border: 1px dashed rgba(23,26,25,0.22); color: #5F6663; font-size: 13px; cursor: pointer;">Yedekten geri yükle</span>
+                <input type="file" accept="application/json" onChange="{{ doImport }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+              </label>
+            </div>
+
+            <div style="padding: 20px; border: 1px solid rgba(138,74,60,0.2); border-radius: 8px; background: rgba(138,74,60,0.04);">
+              <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4A3C; margin-bottom: 10px;">Sıfırlama</div>
+              <div style="font-size: 12px; line-height: 1.7; color: #5F6663; margin-bottom: 14px;">Tüm ürün, kategori ve siparişler silinir; örnek verilere dönülür. Geri alınamaz.</div>
+              <button type="button" onClick="{{ resetData }}" style="width: 100%; min-height: 44px; border-radius: 7px; border: 1px solid rgba(138,74,60,0.4); background: none; color: #8A4A3C; font-size: 13px; cursor: pointer;" style-hover="background: rgba(138,74,60,0.08);">Her şeyi sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </main>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+
+  state = {
+    ready: false, locked: true, passInput: '', loginErr: false,
+    page: 'dash', data: null, editId: null, form: null,
+    query: '', catFilter: '', newCat: '', navOpen: false, w: 1440,
+    openOrder: null, customColorName: '', customColorHex: '#4A2E20',
+    settings: null, notice: null, noticeKind: 'ok'
+  };
+
+  componentDidMount() {
+    const data = KS.load();
+    this.setState({
+      ready: true,
+      locked: !KS.isLoggedIn(),
+      data: data,
+      settings: Object.assign({}, data.settings)
+    });
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this.noticeT);
+  }
+
+  say(text, kind) {
+    clearTimeout(this.noticeT);
+    this.setState({ notice: text, noticeKind: kind || 'ok' });
+    this.noticeT = setTimeout(() => this.setState({ notice: null }), 4500);
+  }
+
+  persist(data) {
+    const res = KS.save(data);
+    if (!res.ok) { this.say(res.message, 'err'); return false; }
+    this.setState({ data: data });
+    return true;
+  }
+
+  blank() {
+    const cats = (this.state.data && this.state.data.cats) || [];
+    return KS.normalizeProduct({ cat: cats[0] ? cats[0].key : '', status: 'Taslak' });
+  }
+
+  edit(p) {
+    this.setState({ page: 'form', editId: p.id, form: JSON.parse(JSON.stringify(p)), navOpen: false });
+    window.scrollTo(0, 0);
+  }
+  patch(k, v) { this.setState({ form: Object.assign({}, this.state.form, { [k]: v }) }); }
+  patchSetting(k, v) { this.setState({ settings: Object.assign({}, this.state.settings, { [k]: v }) }); }
+
+  catName(key) {
+    const d = this.state.data;
+    if (!d) return '';
+    const hit = d.cats.filter(c => c.key === key)[0];
+    return hit ? hit.name : 'Kategorisiz';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const KSD = window.KS;
+
+    if (!s.ready || !s.data) {
+      return { locked: false, unlocked: false };
+    }
+
+    if (s.locked) {
+      return {
+        locked: true, unlocked: false,
+        passInput: s.passInput,
+        loginErrShow: s.loginErr ? 'block' : 'none',
+        setPass: (e) => this.setState({ passInput: e.target.value, loginErr: false }),
+        passKey: (e) => { if (e.key === 'Enter') this.tryLogin(); },
+        doLogin: () => this.tryLogin(),
+        doResetPass: () => {
+          KSD.resetPassword();
+          this.setState({ passInput: 'kadir2024', loginErr: false, data: KSD.load() });
+        }
+      };
+    }
+
+    const d = s.data;
+    const mob = s.w < 900;
+    const f = s.form || this.blank();
+    const st = s.settings || d.settings;
+    const SIZES = KSD.SIZES;
+
+    const chip = (state) => state === 'Yeni' ? ['rgba(160,124,53,0.14)', '#7E6026']
+      : state === 'Kargoda' ? ['rgba(23,26,25,0.08)', '#171A19']
+      : state === 'Teslim' ? ['rgba(90,120,100,0.14)', '#3E5A48']
+      : state === 'İptal' ? ['rgba(138,74,60,0.12)', '#8A4A3C']
+      : ['rgba(23,26,25,0.05)', '#4B504E'];
+
+    const q = s.query.trim().toLocaleLowerCase('tr');
+    const filtered = d.products.filter(p =>
+      (!q || p.name.toLocaleLowerCase('tr').indexOf(q) > -1 || (p.sku || '').toLocaleLowerCase('tr').indexOf(q) > -1) &&
+      (!s.catFilter || p.cat === s.catFilter)
+    );
+
+    const titles = {
+      dash: ['Genel bakış', 'Stok ve sipariş durumu'],
+      products: ['Ürünler', d.products.length + ' ürün kayıtlı'],
+      form: [s.editId ? 'Ürünü düzenle' : 'Yeni ürün', 'Fiyat, numara stoğu, renk ve fotoğraf'],
+      cats: ['Kategoriler', d.cats.length + ' kategori'],
+      orders: ['Siparişler', d.orders.length + ' kayıt'],
+      settings: ['Ayarlar', 'Site metinleri, kargo, yedek']
+    };
+    const t = titles[s.page] || titles.dash;
+
+    // dikkat isteyenler: fotoğrafsız veya stoğu biten
+    const low = [];
+    d.products.forEach(p => {
+      const total = KSD.stockOf(p);
+      if (total === 0) {
+        low.push({ name: p.name || '(isimsiz)', note: 'Stok bitti', chipBg: 'rgba(138,74,60,0.12)', chipFg: '#8A4A3C', edit: () => this.edit(p) });
+      } else if (!p.photos.length) {
+        low.push({ name: p.name || '(isimsiz)', note: 'Fotoğraf yok', chipBg: 'rgba(160,124,53,0.14)', chipFg: '#7E6026', edit: () => this.edit(p) });
+      } else if (total < 6) {
+        low.push({ name: p.name || '(isimsiz)', note: total + ' çift kaldı', chipBg: 'rgba(160,124,53,0.14)', chipFg: '#7E6026', edit: () => this.edit(p) });
+      }
+    });
+
+    const used = KSD.usedBytes();
+    const pct = Math.min(100, Math.round(used / (5 * 1024 * 1024) * 100));
+
+    const nc = s.noticeKind === 'err';
+
+    return {
+      locked: false, unlocked: true,
+
+      shellCols: mob ? '1fr' : '236px minmax(0, 1fr)',
+      sidebarShow: mob ? (s.navOpen ? 'flex' : 'none') : 'flex',
+      mobileOnly: mob ? 'flex' : 'none',
+      desktopOnlyInline: mob ? 'none' : 'inline',
+      rowCols: mob ? 'minmax(0, 1fr) auto auto' : 'minmax(0, 2.4fr) 1.2fr 1fr 0.8fr 1fr',
+      orderCols: mob ? 'auto minmax(0, 1fr) auto auto' : '1fr 1.4fr 1.6fr 1fr 1.2fr',
+      formCols: mob ? '1fr' : 'minmax(0, 1.6fr) minmax(0, 1fr)',
+      toggleNav: () => this.setState({ navOpen: !s.navOpen }),
+
+      pageTitle: t[0], pageSub: t[1],
+      isDash: s.page === 'dash', isProducts: s.page === 'products', isForm: s.page === 'form',
+      isCats: s.page === 'cats', isOrders: s.page === 'orders', isSettings: s.page === 'settings',
+      addShow: (s.page === 'products' || s.page === 'dash') ? 'inline-flex' : 'none',
+      newProduct: () => { this.setState({ page: 'form', editId: null, form: this.blank(), navOpen: false }); window.scrollTo(0, 0); },
+      doLogout: () => { KSD.logout(); this.setState({ locked: true, passInput: '' }); },
+
+      noticeShow: s.notice ? 'block' : 'none',
+      noticeText: s.notice || '',
+      noticeBg: nc ? 'rgba(138,74,60,0.06)' : 'rgba(90,120,100,0.07)',
+      noticeBorder: nc ? 'rgba(138,74,60,0.28)' : 'rgba(90,120,100,0.28)',
+      noticeFg: nc ? '#8A4A3C' : '#3E5A48',
+
+      storageText: (used / 1024 / 1024).toFixed(2) + ' MB',
+      storagePct: pct + '%',
+      storageColor: pct > 85 ? '#B4644F' : pct > 60 ? '#A07C35' : '#5A7864',
+
+      navItems: [
+        ['dash', 'Genel bakış', ''], ['products', 'Ürünler', d.products.length],
+        ['cats', 'Kategoriler', d.cats.length], ['orders', 'Siparişler', d.orders.length],
+        ['settings', 'Ayarlar', '']
+      ].map(n => {
+        const on = s.page === n[0] || (n[0] === 'products' && s.page === 'form');
+        return {
+          name: n[1], count: n[2],
+          bg: on ? 'rgba(244,243,239,0.1)' : 'transparent',
+          color: on ? '#F4F3EF' : '#B7BDB9',
+          dot: on ? '#A07C35' : 'rgba(244,243,239,0.25)',
+          go: () => this.setState({ page: n[0], navOpen: false })
+        };
+      }),
+
+      stats: [
+        { label: 'Yayındaki ürün', value: d.products.filter(p => p.status === 'Yayında').length, note: d.products.filter(p => p.status !== 'Yayında').length + ' taslak' },
+        { label: 'Toplam stok', value: d.products.reduce((a, p) => a + KSD.stockOf(p), 0) + ' çift', note: SIZES.length + ' numara aralığı' },
+        { label: 'Açık sipariş', value: d.orders.filter(o => o.status === 'Yeni' || o.status === 'Hazırlanıyor').length, note: 'Hazırlanmayı bekliyor' },
+        { label: 'Ortalama fiyat', value: KSD.fmt(Math.round(d.products.reduce((a, p) => a + Number(p.price || 0), 0) / (d.products.length || 1))), note: 'Tüm ürünler' }
+      ],
+      lowStock: low.slice(0, 6),
+      lowEmpty: low.length ? 'none' : 'block',
+      recentOrders: d.orders.slice(0, 4).map(o => {
+        const c = chip(o.status);
+        return { no: o.no, who: o.who, total: KSD.fmt(o.total), status: o.status, chipBg: c[0], chipFg: c[1] };
+      }),
+      ordersEmpty: d.orders.length ? 'none' : 'block',
+
+      /* ---- ürün listesi ---- */
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      catFilter: s.catFilter,
+      setCatFilter: (e) => this.setState({ catFilter: e.target.value }),
+      catOptions: d.cats.map(c => ({ key: c.key, name: c.name })),
+      rows: filtered.map(p => {
+        const total = KSD.stockOf(p);
+        const on = p.status === 'Yayında';
+        return {
+          name: p.name || '(isimsiz ürün)', sku: p.sku || '—', cat: this.catName(p.cat),
+          thumb: p.photos[0] || '', thumbShow: p.photos[0] ? 'block' : 'none',
+          price: KSD.fmt(p.price), old: p.old ? KSD.fmt(p.old) : '',
+          stock: total + ' çift',
+          stockColor: total === 0 ? '#8A4A3C' : total < 6 ? '#7E6026' : '#4B504E',
+          status: p.status,
+          statusBorder: on ? 'rgba(23,26,25,0.7)' : 'rgba(23,26,25,0.16)',
+          statusBg: on ? '#171A19' : 'transparent',
+          statusFg: on ? '#F4F3EF' : '#5F6663',
+          edit: () => this.edit(p),
+          toggle: () => {
+            const products = d.products.map(x => x.id === p.id ? Object.assign({}, x, { status: on ? 'Taslak' : 'Yayında' }) : x);
+            this.persist(Object.assign({}, d, { products: products }));
+          }
+        };
+      }),
+      rowsEmpty: filtered.length ? 'none' : 'block',
+
+      /* ---- ürün formu ---- */
+      f: {
+        name: f.name, sku: f.sku, cat: f.cat, price: f.price || '', old: f.old || '',
+        tag: f.tag, desc: f.desc,
+        specsText: (f.specs || []).join('\n'),
+        stockTotal: SIZES.reduce((a, n) => a + (Number(f.stock[n]) || 0), 0),
+        colors: (f.colors || []).map((c, i) => ({
+          name: c[0], hex: c[1],
+          remove: () => this.patch('colors', f.colors.filter((x, j) => j !== i))
+        })),
+        colorsEmpty: (f.colors || []).length ? 'none' : 'inline'
+      },
+      setName: (e) => this.patch('name', e.target.value),
+      setSku: (e) => this.patch('sku', e.target.value),
+      setCat: (e) => this.patch('cat', e.target.value),
+      setPrice: (e) => this.patch('price', e.target.value),
+      setOld: (e) => this.patch('old', e.target.value),
+      setTag: (e) => this.patch('tag', e.target.value),
+      setDesc: (e) => this.patch('desc', e.target.value),
+      setSpecs: (e) => this.patch('specs', e.target.value.split('\n').map(x => x.trim()).filter(Boolean)),
+
+      sizeRows: SIZES.map(n => {
+        const qty = Number(f.stock[n]) || 0;
+        return {
+          n: n, qty: f.stock[n],
+          border: qty > 0 ? 'rgba(160,124,53,0.45)' : 'rgba(23,26,25,0.1)',
+          bg: qty > 0 ? 'rgba(160,124,53,0.07)' : 'transparent',
+          set: (e) => {
+            const v = e.target.value;
+            this.patch('stock', Object.assign({}, f.stock, { [n]: v === '' ? '' : Math.max(0, Number(v)) }));
+          }
+        };
+      }),
+
+      colorPalette: KSD.PALETTE.filter(c => !(f.colors || []).some(x => x[1] === c[1])).map(c => ({
+        name: c[0], hex: c[1],
+        add: () => this.patch('colors', (f.colors || []).concat([[c[0], c[1]]]))
+      })),
+      customColorName: s.customColorName,
+      customColorHex: s.customColorHex,
+      setCustomColorName: (e) => this.setState({ customColorName: e.target.value }),
+      setCustomColorHex: (e) => this.setState({ customColorHex: e.target.value }),
+      addCustomColor: () => {
+        const name = s.customColorName.trim();
+        if (!name) { this.say('Renge bir ad verin.', 'err'); return; }
+        this.patch('colors', (f.colors || []).concat([[name, s.customColorHex]]));
+        this.setState({ customColorName: '' });
+      },
+
+      photoSlots: [0, 1, 2, 3].map(i => {
+        const src = (f.photos || [])[i] || '';
+        const labels = ['ön · 1:1', 'yan · 1:1', 'taban', 'detay'];
+        return {
+          label: labels[i], src: src,
+          imgShow: src ? 'block' : 'none',
+          emptyShow: src ? 'none' : 'block',
+          border: src ? 'transparent' : 'rgba(23,26,25,0.2)',
+          upload: (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            KSD.readPhoto(file, 800, 0.75).then(url => {
+              const photos = (this.state.form.photos || []).slice();
+              while (photos.length < i) photos.push('');
+              photos[i] = url;
+              this.patch('photos', photos);
+              this.say('Fotoğraf eklendi. Kaydet\'e basmayı unutmayın.');
+            }).catch(err => this.say(err.message, 'err'));
+          },
+          clear: () => {
+            const photos = (this.state.form.photos || []).slice();
+            photos[i] = '';
+            this.patch('photos', photos);
+          }
+        };
+      }),
+
+      statusHint: f.status === 'Yayında'
+        ? 'Bu ürün sitede görünüyor.'
+        : 'Taslak ürünler sitede görünmez; hazır olunca Yayında yapın.',
+      activeBorder: f.status === 'Yayında' ? 'rgba(23,26,25,0.7)' : 'rgba(23,26,25,0.14)',
+      activeBg: f.status === 'Yayında' ? '#171A19' : 'transparent',
+      activeFg: f.status === 'Yayında' ? '#F4F3EF' : '#5F6663',
+      draftBorder: f.status !== 'Yayında' ? 'rgba(160,124,53,0.6)' : 'rgba(23,26,25,0.14)',
+      draftBg: f.status !== 'Yayında' ? 'rgba(160,124,53,0.1)' : 'transparent',
+      draftFg: f.status !== 'Yayında' ? '#7E6026' : '#5F6663',
+      setActive: () => this.patch('status', 'Yayında'),
+      setDraft: () => this.patch('status', 'Taslak'),
+      deleteShow: s.editId ? 'block' : 'none',
+
+      save: () => {
+        if (!String(f.name).trim()) { this.say('Ürün adı gerekli.', 'err'); return; }
+        if (!Number(f.price)) { this.say('Satış fiyatı gerekli.', 'err'); return; }
+        const clean = KSD.normalizeProduct(Object.assign({}, f, {
+          slug: KSD.slugify(f.name),
+          photos: (f.photos || []).filter(Boolean),
+          updated: Date.now()
+        }));
+        clean.activeSizes = SIZES.filter(n => f.stock[n] !== '' && f.stock[n] !== undefined);
+        const exists = d.products.some(p => p.id === clean.id);
+        const products = exists ? d.products.map(p => p.id === clean.id ? clean : p) : d.products.concat([clean]);
+        if (this.persist(Object.assign({}, d, { products: products }))) {
+          this.setState({ page: 'products', form: null, editId: null });
+          this.say(exists ? 'Ürün güncellendi.' : 'Ürün eklendi.');
+        }
+      },
+      cancel: () => this.setState({ page: 'products', form: null, editId: null }),
+      remove: () => {
+        if (!window.confirm('"' + (f.name || 'Bu ürün') + '" silinecek. Emin misiniz?')) return;
+        this.persist(Object.assign({}, d, { products: d.products.filter(p => p.id !== f.id) }));
+        this.setState({ page: 'products', form: null, editId: null });
+        this.say('Ürün silindi.');
+      },
+
+      /* ---- kategoriler ---- */
+      catRows: d.cats.map(c => ({
+        name: c.name, count: d.products.filter(p => p.cat === c.key).length,
+        remove: () => {
+          if (!window.confirm('"' + c.name + '" kategorisi silinecek. Ürünler kalır, kategorisiz olur.')) return;
+          this.persist(Object.assign({}, d, { cats: d.cats.filter(x => x.key !== c.key) }));
+          this.say('Kategori silindi.');
+        }
+      })),
+      catsEmpty: d.cats.length ? 'none' : 'block',
+      newCat: s.newCat,
+      setNewCat: (e) => this.setState({ newCat: e.target.value }),
+      catKey: (e) => { if (e.key === 'Enter') this.addCategory(); },
+      addCat: () => this.addCategory(),
+
+      /* ---- siparişler ---- */
+      orders: d.orders.map(o => {
+        const c = chip(o.status);
+        const open = s.openOrder === o.no;
+        return {
+          no: o.no, who: o.who, item: o.item, total: KSD.fmt(o.total), status: o.status,
+          chipBg: c[0], chipFg: c[1],
+          phone: o.phone || '—', addr: o.addr || '—',
+          dateText: o.date ? new Date(o.date).toLocaleString('tr-TR') : '',
+          lines: (o.lines || []).map(l => ({
+            text: l.name + ' · ' + l.size + (l.color ? ' · ' + l.color : '') + ' × ' + l.qty,
+            money: KSD.fmt(l.price * l.qty)
+          })),
+          linesEmpty: (o.lines || []).length ? 'none' : 'block',
+          detailShow: open ? 'block' : 'none',
+          open: () => this.setState({ openOrder: open ? null : o.no }),
+          setStatus: (e) => {
+            const orders = d.orders.map(x => x.no === o.no ? Object.assign({}, x, { status: e.target.value }) : x);
+            this.persist(Object.assign({}, d, { orders: orders }));
+          },
+          remove: () => {
+            if (!window.confirm(o.no + ' silinecek. Emin misiniz?')) return;
+            this.persist(Object.assign({}, d, { orders: d.orders.filter(x => x.no !== o.no) }));
+            this.say('Sipariş silindi.');
+          }
+        };
+      }),
+
+      /* ---- ayarlar ---- */
+      st: {
+        barText: st.barText, shipCost: st.shipCost, freeShipOver: st.freeShipOver,
+        whatsapp: st.whatsapp, phone: st.phone, instagram: st.instagram, adminPass: st.adminPass
+      },
+      setBarText: (e) => this.patchSetting('barText', e.target.value),
+      setShipCost: (e) => this.patchSetting('shipCost', Number(e.target.value) || 0),
+      setFreeOver: (e) => this.patchSetting('freeShipOver', Number(e.target.value) || 0),
+      setWhatsapp: (e) => this.patchSetting('whatsapp', e.target.value.replace(/\D/g, '')),
+      setPhone: (e) => this.patchSetting('phone', e.target.value),
+      setInstagram: (e) => this.patchSetting('instagram', e.target.value.replace(/^@/, '')),
+      setAdminPass: (e) => this.patchSetting('adminPass', e.target.value),
+      barOn: () => this.patchSetting('showBar', true),
+      barOff: () => this.patchSetting('showBar', false),
+      barOnBorder: st.showBar ? 'rgba(23,26,25,0.7)' : 'rgba(23,26,25,0.14)',
+      barOnBg: st.showBar ? '#171A19' : 'transparent',
+      barOnFg: st.showBar ? '#F4F3EF' : '#5F6663',
+      barOffBorder: !st.showBar ? 'rgba(160,124,53,0.6)' : 'rgba(23,26,25,0.14)',
+      barOffBg: !st.showBar ? 'rgba(160,124,53,0.1)' : 'transparent',
+      barOffFg: !st.showBar ? '#7E6026' : '#5F6663',
+      saveSettings: () => {
+        if (!String(st.adminPass).trim()) { this.say('Parola boş bırakılamaz.', 'err'); return; }
+        if (this.persist(Object.assign({}, d, { settings: Object.assign({}, st) }))) this.say('Ayarlar kaydedildi.');
+      },
+
+      doExport: () => { KSD.exportJson(); this.say('Yedek indiriliyor.'); },
+      doImport: (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!window.confirm('Yedek yüklenecek ve şu anki veriler değişecek. Devam edilsin mi?')) return;
+        KSD.importJson(file)
+          .then(data => { this.setState({ data: data, settings: Object.assign({}, data.settings), page: 'products' }); this.say('Yedek yüklendi.'); })
+          .catch(err => this.say(err.message, 'err'));
+      },
+      resetData: () => {
+        if (!window.confirm('Tüm ürün, kategori ve siparişler silinip örnek verilere dönülecek. Emin misiniz?')) return;
+        const data = KSD.reset();
+        this.setState({ data: data, settings: Object.assign({}, data.settings), page: 'dash', form: null, editId: null });
+        this.say('Veriler sıfırlandı.');
+      }
+    };
+  }
+
+  tryLogin() {
+    if (KS.login(this.state.passInput)) {
+      this.setState({ locked: false, passInput: '', loginErr: false, data: KS.load() });
+    } else {
+      this.setState({ loginErr: true });
+    }
+  }
+
+  addCategory() {
+    const d = this.state.data;
+    const v = this.state.newCat.trim();
+    if (!v) return;
+    const key = KS.slugify(v);
+    if (d.cats.some(c => c.key === key)) { this.say('Bu kategori zaten var.', 'err'); return; }
+    this.persist(Object.assign({}, d, { cats: d.cats.concat([{ key: key, name: v }]) }));
+    this.setState({ newCat: '' });
+    this.say('Kategori eklendi.');
+  }
+}
+</script>
+</body>
+</html>

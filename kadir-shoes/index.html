@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadir Shoes — El dikişi deri ayakkabı</title>
+<link rel="icon" href="assets/kadir-shoes-logo.png">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./ks-data.js"></script>
+<script src="./support.js"></script>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var eksik = [];
+    if (typeof window.React === 'undefined') eksik.push('vendor/react.production.min.js');
+    if (typeof window.ReactDOM === 'undefined') eksik.push('vendor/react-dom.production.min.js');
+    if (typeof window.KS === 'undefined') eksik.push('ks-data.js');
+    if (typeof window.__dcBoot === 'undefined') eksik.push('support.js');
+    if (!eksik.length) return;
+    document.body.innerHTML =
+      '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#0B1113;' +
+      'color:#F0EEE7;font:15px/1.7 Inter,system-ui,sans-serif;"><div style="max-width:440px;">' +
+      '<div style="font-size:18px;margin-bottom:14px;">Site açılamadı — dosyalar eksik</div>' +
+      '<p style="color:#A6ADAA;margin:0 0 14px;">Bu dosyalar <b>index.html</b> ile aynı klasörde değil:</p>' +
+      '<ul style="color:#D0AA68;margin:0 0 18px;padding-left:20px;"><li>' + eksik.join('</li><li>') + '</li></ul>' +
+      '<p style="color:#A6ADAA;margin:0;">Klasörün tamamını birlikte kopyalayın.</p></div></div>';
+  }, 1500);
+});
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="_ds/nocturne-d9733fcd-475f-4f0e-8a0e-77f6f6b81923/styles.css">
+<script src="_ds/nocturne-d9733fcd-475f-4f0e-8a0e-77f6f6b81923/_ds_bundle.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0B1113; color: #A6ADAA; font-family: Inter, "Helvetica Neue", Helvetica, system-ui, sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; }
+a { color: #D0AA68; text-decoration: none; }
+a:hover { color: #D0AA68; }
+h1, h2, h3 { color: #F0EEE7; font-weight: 500; }
+::selection { background: rgba(240,238,231,0.35); color: #F0EEE7; }
+:focus-visible { outline: 2px solid #D0AA68; outline-offset: 2px; }
+input, button, select, textarea { font: inherit; color: inherit; }
+svg { flex: none; }
+::-webkit-scrollbar { height: 6px; width: 6px; }
+::-webkit-scrollbar-thumb { background: #24312F; border-radius: 99px; }
+@keyframes ksUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+
+<div style="--t: {{ accent }}; --th: {{ accentHover }}; --g: {{ gold }}; background: #0B1113; min-height: 100vh; overflow-x: hidden;">
+
+  <sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #0E1517; border-bottom: 1px solid rgba(240,238,231,0.06); text-align: center; padding: 10px 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F;">{{ barText }}</div>
+  </sc-if>
+
+  <header style="position: sticky; top: 0; z-index: 60; background: rgba(11,17,19,0.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(240,238,231,0.07);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); height: 68px; display: flex; align-items: center; gap: 16px;">
+      <button type="button" onClick="{{ openMenu }}" aria-label="Menü" style="display: {{ mobileOnly }}; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -12px; background: none; border: 0; border-radius: 8px; color: #F0EEE7; cursor: pointer;" style-hover="background: rgba(240,238,231,0.05);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </button>
+
+      <a href="#" onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 11px; color: #F0EEE7; margin-right: auto;">
+        <img src="assets/kadir-shoes-logo.png" alt="Kadir Shoes" style="height: 34px; width: auto; display: block; mix-blend-mode: lighten;">
+        <span style="display: {{ desktopOnlyInline }}; font-size: 13px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #F0EEE7;">Kadir Shoes</span>
+      </a>
+
+      <nav style="display: {{ desktopOnly }}; align-items: center; gap: 34px; position: absolute; left: 50%; transform: translateX(-50%);">
+        <a href="#" onClick="{{ goHome }}" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{ linkHome }}; padding-bottom: 3px; border-bottom: 1px solid {{ underHome }};" style-hover="color: #F0EEE7;">Ana Sayfa</a>
+        <a href="#" onClick="{{ goKlasik }}" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{ linkKlasik }}; padding-bottom: 3px; border-bottom: 1px solid {{ underKlasik }};" style-hover="color: #F0EEE7;">Klasik</a>
+        <a href="#" onClick="{{ goBot }}" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{ linkBot }}; padding-bottom: 3px; border-bottom: 1px solid {{ underBot }};" style-hover="color: #F0EEE7;">Bot</a>
+        <a href="#" onClick="{{ goAbout }}" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{ linkAbout }}; padding-bottom: 3px; border-bottom: 1px solid {{ underAbout }};" style-hover="color: #F0EEE7;">Atölye</a>
+        <a href="#" onClick="{{ goContact }}" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: {{ linkContact }}; padding-bottom: 3px; border-bottom: 1px solid {{ underContact }};" style-hover="color: #F0EEE7;">İletişim</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 2px;">
+        <button type="button" onClick="{{ goList }}" aria-label="Ara" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; color: #A6ADAA; cursor: pointer;" style-hover="background: rgba(240,238,231,0.05); color: #F0EEE7;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><line x1="15.8" y1="15.8" x2="20.5" y2="20.5"></line></svg>
+        </button>
+        <button type="button" onClick="{{ openDrawer }}" aria-label="Sepet" style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; border-radius: 8px; color: #A6ADAA; cursor: pointer;" style-hover="background: rgba(240,238,231,0.05); color: #F0EEE7;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.5V6.8a3.8 3.8 0 0 1 7.6 0v1.7"></path><rect x="3.8" y="8.5" width="16.4" height="11.7" rx="2"></rect></svg>
+          <span style="position: absolute; top: 5px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--t, #EFEDE6); color: #0B1113; font-size: 10px; font-weight: 600; display: {{ cartBadge }}; align-items: center; justify-content: center;">{{ cartCount }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Ana Sayfa">
+
+    <section style="position: relative; border-bottom: 1px solid rgba(240,238,231,0.07); background: #0B1113;">
+      <div style="max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px) clamp(36px, 5vw, 64px); display: grid; gap: clamp(24px, 4vw, 56px); grid-template-columns: {{ heroCols }}; align-items: center;">
+        <div style="animation: ksUp 0.7s ease both; order: {{ heroTextOrder }};">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <span style="width: 34px; height: 1px; background: var(--g, #B58A45);"></span>
+            <span style="font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: #D0AA68;">El yapımı erkek ayakkabı</span>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(40px, 7vw, 76px); font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; color: #F0EEE7; text-wrap: balance;">Sağlam<br>Duruş</h1>
+          <p style="margin: clamp(18px, 3vw, 26px) 0 0; max-width: 40ch; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.65; color: #A6ADAA; text-wrap: pretty;">Hakiki deriden, el dikişiyle üretilen klasik ayakkabı ve botlar — her gün giyilecek kadar sağlam, her yere gidilecek kadar ağırbaşlı.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 4vw, 36px);">
+            <button type="button" onClick="{{ goList }}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 30px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Modelleri İncele
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4.5" y1="12" x2="19" y2="12"></line><polyline points="13.5 6.5 19 12 13.5 17.5"></polyline></svg>
+            </button>
+            <button type="button" onClick="{{ goAbout }}" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.16); background: transparent; color: #A6ADAA; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: border-color 0.25s ease, color 0.25s ease;" style-hover="border-color: rgba(181,138,69,0.6); color: #F0EEE7;">Atölye</button>
+          </div>
+        </div>
+
+        <div style="position: relative; order: {{ heroImgOrder }};">
+          <div style="position: relative; aspect-ratio: {{ heroRatio }}; border-radius: 10px; overflow: hidden; background: #111517; box-shadow: inset 0 0 0 1px rgba(240,238,231,0.07), 0 26px 70px rgba(0,0,0,0.5);">
+            <img src="assets/marka-kar-orman.png" alt="Kadir Shoes — karlı orman" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom: 1px solid rgba(240,238,231,0.07); background: #131B1D;">
+      <div style="max-width: 1320px; margin: 0 auto; padding: clamp(22px, 3vw, 34px) clamp(16px, 4vw, 48px); display: grid; gap: clamp(18px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><path d="M12 3.4 19.4 6v5.4c0 4.2-3 7.4-7.4 9.2-4.4-1.8-7.4-5-7.4-9.2V6z"></path><polyline points="9.2 12.2 11.4 14.4 15.2 10.2"></polyline></svg>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.03em; color: #F0EEE7;">Hakiki Deri</div>
+            <div style="font-size: 12px; color: #8A928F; margin-top: 3px;">Tam tahıl dana derisi</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><path d="M4 16.5c2.6-1.4 5.3-2.1 8-2.1s5.4.7 8 2.1"></path><path d="M6.5 12.4c1.8-.9 3.7-1.4 5.5-1.4s3.7.5 5.5 1.4"></path><path d="M4.4 20.2h15.2"></path><path d="M9 7.5 12 3.8l3 3.7"></path></svg>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.03em; color: #F0EEE7;">El İşçiliği</div>
+            <div style="font-size: 12px; color: #8A928F; margin-top: 3px;">Taban ve saya el dikişi</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><rect x="4.2" y="10.5" width="15.6" height="9.6" rx="2"></rect><path d="M8.4 10.5V7.8a3.6 3.6 0 0 1 7.2 0v2.7"></path><line x1="12" y1="14.4" x2="12" y2="16.6"></line></svg>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.03em; color: #F0EEE7;">Güvenli Ödeme</div>
+            <div style="font-size: 12px; color: #8A928F; margin-top: 3px;">3D Secure ile korumalı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 6vw, 84px) clamp(16px, 4vw, 48px) 0;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 3vw, 32px);">
+        <div>
+          <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+          <h2 style="margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.015em;">Öne Çıkan Modeller</h2>
+        </div>
+        <a href="#" onClick="{{ goList }}" style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #D0AA68;">Tüm koleksiyon</a>
+      </div>
+      <div style="display: {{ storeEmptyShow }}; padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 40px); border: 1px dashed rgba(240,238,231,0.14); border-radius: 10px; text-align: center;">
+        <div style="font-size: 17px; color: #F0EEE7; margin-bottom: 10px;">Koleksiyon hazırlanıyor</div>
+        <p style="margin: 0 auto 22px; max-width: 46ch; font-size: 14px; line-height: 1.7; color: #8A928F;">Buraya ilk modeller yüklendiğinde vitrin dolacak. Bir sorunuz varsa yazın, elimizde ne var anlatalım.</p>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid rgba(181,138,69,0.5); color: #D0AA68; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">WhatsApp'tan yazın</a>
+      </div>
+      <div style="display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));">
+        <sc-for list="{{ featured }}" as="p" hint-placeholder-count="8">
+          <div onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="display: flex; flex-direction: column;">
+            <button type="button" onClick="{{ p.go }}" aria-label="{{ p.name }}" style="position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; overflow: hidden; background: radial-gradient(56% 42% at 50% 34%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 70%), linear-gradient(178deg, #1B2427 0%, #141C1E 64%, #101719 100%); aspect-ratio: 1 / 1; cursor: pointer; transition: border-color 0.3s ease;" style-hover="border-color: rgba(181,138,69,0.42);">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #263134 46%, #2A3538 100%);"></div>
+              <img src="{{ p.img1 }}" alt="" style="display: {{ p.imgShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s ease; opacity: {{ p.op1 }};">
+              <img src="{{ p.img2 }}" alt="" style="display: {{ p.img2Show }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s ease; opacity: {{ p.op2 }};">
+              <div style="display: {{ p.phShow }}; position: absolute; inset: 0; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F; text-align: center; padding: 16px;">fotoğraf<br>eklenmedi</div>
+              <span style="position: absolute; top: 12px; left: 12px; display: {{ p.tagShow }}; padding: 5px 10px; border-radius: 4px; background: rgba(11,17,19,0.8); border: 1px solid rgba(181,138,69,0.45); color: #D0AA68; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;">{{ p.tag }}</span>
+            </button>
+            <div style="padding: 16px 2px 0; display: flex; flex-direction: column; gap: 10px;">
+              <a href="#" onClick="{{ p.go }}" style="font-size: 15px; font-weight: 500; letter-spacing: 0.01em; color: #F0EEE7; line-height: 1.35;" style-hover="color: #D0AA68;">{{ p.name }}</a>
+              <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;">
+                <span style="font-size: 17px; font-weight: 500; color: #F0EEE7; white-space: nowrap;">{{ p.priceText }}</span>
+                <span style="display: {{ p.oldShow }}; font-size: 13px; color: #8A928F; text-decoration: line-through; white-space: nowrap;">{{ p.oldText }}</span>
+              </div>
+              <button type="button" onClick="{{ p.quickAdd }}" style="margin-top: 2px; min-height: 46px; border-radius: 8px; border: 1px solid rgba(3,7,8,0.72); background: transparent; color: #D0AA68; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;" style-hover="background: var(--t, #EFEDE6); border-color: var(--t, #EFEDE6); color: #0B1113;">Sepete Ekle</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 6vw, 84px) clamp(16px, 4vw, 48px) 0;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 3vw, 32px);">
+        <div>
+          <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+          <h2 style="margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.015em;">Kategoriler</h2>
+        </div>
+      </div>
+      <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+          <button type="button" onClick="{{ c.go }}" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 20px; text-align: left; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #172124 0%, #101A1B 100%); cursor: pointer; transition: border-color 0.3s ease, transform 0.3s ease;" style-hover="border-color: rgba(181,138,69,0.4); transform: translateY(-2px);">
+            <span style="position: absolute; top: 0; left: 0; right: 0; height: 60%; background: radial-gradient(70% 100% at 50% 0%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 76%);"></span>
+            <span style="position: absolute; top: 18px; right: 18px; font-family: ui-monospace, Menlo, monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">1:1 çekim</span>
+            <span style="width: 22px; height: 1px; background: var(--g, #B58A45); margin-bottom: 13px;"></span>
+            <span style="font-size: 16px; font-weight: 500; color: #F0EEE7;">{{ c.name }}</span>
+            <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F; margin-top: 6px;">{{ c.count }} model</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="margin-top: clamp(48px, 7vw, 92px); border-top: 1px solid rgba(240,238,231,0.07); border-bottom: 1px solid rgba(240,238,231,0.07); background: #131B1D;">
+      <div style="max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 68px) clamp(16px, 4vw, 48px); display: grid; gap: clamp(26px, 4vw, 56px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));">
+        <div>
+          <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+          <h2 style="margin: 0 0 14px; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.015em;">Tezgâhtan çıkan iş</h2>
+          <p style="margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.75; color: #A6ADAA; text-wrap: pretty;">Deriyi kendimiz seçiyor, kalıbı kendimiz kesiyoruz. Tabanı diken el, ayakkabıyı kutuya koyan elle aynı. Türkiye'de üretiliyor.</p>
+          <button type="button" onClick="{{ goAbout }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 24px; padding: 0 22px; border-radius: 8px; border: 1px solid rgba(181,138,69,0.5); background: transparent; color: #D0AA68; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background 0.25s ease;" style-hover="background: rgba(181,138,69,0.1);">Atölyeyi gör</button>
+        </div>
+        <div style="position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; border: 1px solid rgba(240,238,231,0.07); background: linear-gradient(178deg, #1C2528 0%, #151D1F 100%);">
+          <img src="assets/hero-kar-orman.jpg" alt="Karlı orman yolunda Kadir Shoes deri ayakkabı" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; transform: scale(1.5); transform-origin: 94% 44%; display: block;">
+        </div>
+      </div>
+    </section>
+
+    <sc-if value="{{ showInsta }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 6vw, 84px) clamp(16px, 4vw, 48px) 0;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vw, 28px);">
+        <div>
+          <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+          <h2 style="margin: 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.015em;">Instagram</h2>
+        </div>
+        <a href="https://instagram.com/kadir.shoes" target="_blank" rel="noreferrer" style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #D0AA68;">@kadir.shoes</a>
+      </div>
+      <div style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(30%, 170px), 1fr));">
+        <sc-for list="{{ insta }}" as="g" hint-placeholder-count="6">
+          <a href="https://instagram.com/kadir.shoes" target="_blank" rel="noreferrer" style="position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; border: 1px solid rgba(240,238,231,0.06); background: linear-gradient(178deg, #1A2326 0%, #151D1F 100%); display: block; transition: border-color 0.3s ease;" style-hover="border-color: rgba(181,138,69,0.35);">
+            <div style="position: absolute; inset: 0; display: grid; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A928F;">{{ g.label }}</div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <section style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 6vw, 84px) clamp(16px, 4vw, 48px) clamp(44px, 6vw, 88px);">
+      <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+      <h2 style="margin: 0 0 clamp(22px, 3vw, 32px); font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.015em;">Müşteri yorumları</h2>
+      <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <div style="padding: 24px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #172124; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 4px; color: var(--g, #B58A45);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 3.2 14.5 9.1 20.8 9.7 16 13.9 17.4 20.1 12 16.8 6.6 20.1 8 13.9 3.2 9.7 9.5 9.1"></polygon></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 3.2 14.5 9.1 20.8 9.7 16 13.9 17.4 20.1 12 16.8 6.6 20.1 8 13.9 3.2 9.7 9.5 9.1"></polygon></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 3.2 14.5 9.1 20.8 9.7 16 13.9 17.4 20.1 12 16.8 6.6 20.1 8 13.9 3.2 9.7 9.5 9.1"></polygon></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 3.2 14.5 9.1 20.8 9.7 16 13.9 17.4 20.1 12 16.8 6.6 20.1 8 13.9 3.2 9.7 9.5 9.1"></polygon></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="{{ r.star5 }}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 3.2 14.5 9.1 20.8 9.7 16 13.9 17.4 20.1 12 16.8 6.6 20.1 8 13.9 3.2 9.7 9.5 9.1"></polygon></svg>
+            </div>
+            <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #A6ADAA; text-wrap: pretty;">{{ r.text }}</p>
+            <div style="margin-top: auto; padding-top: 6px; font-size: 12px; letter-spacing: 0.08em; color: #8A928F;">{{ r.who }} · {{ r.item }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Ürün Listesi" style="max-width: 1320px; margin: 0 auto; padding: clamp(20px, 3vw, 36px) clamp(16px, 4vw, 48px) clamp(44px, 6vw, 80px);">
+    <div style="display: flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: 0.06em; color: #8A928F; margin-bottom: 16px;">
+      <a href="#" onClick="{{ goHome }}" style="color: #8A928F;" style-hover="color: #A6ADAA;">Ana Sayfa</a><span>/</span><span style="color: #A6ADAA;">{{ listTitle }}</span>
+    </div>
+    <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+    <h1 style="margin: 0 0 clamp(22px, 3vw, 32px); font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em;">{{ listTitle }}</h1>
+
+    <div style="display: grid; gap: clamp(20px, 3vw, 44px); grid-template-columns: {{ listCols }}; align-items: start;">
+
+      <aside style="display: {{ sidebarDisplay }}; flex-direction: column; gap: 26px; position: sticky; top: 92px;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 14px;">Kategori</div>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="3">
+              <button type="button" onClick="{{ c.toggle }}" style="display: flex; align-items: center; gap: 11px; min-height: 38px; padding: 0 8px; margin-left: -8px; background: none; border: 0; border-radius: 6px; color: {{ c.color }}; font-size: 14px; text-align: left; cursor: pointer;" style-hover="background: rgba(240,238,231,0.04);">
+                <span style="width: 15px; height: 15px; border-radius: 3px; border: 1px solid {{ c.box }}; background: {{ c.fill }};"></span>{{ c.name }}
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 14px;">Numara</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+            <sc-for list="{{ sizeFilters }}" as="s" hint-placeholder-count="10">
+              <button type="button" onClick="{{ s.toggle }}" style="min-width: 42px; height: 38px; padding: 0 8px; border-radius: 6px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.color }}; font-size: 13px; cursor: pointer; transition: border-color 0.2s ease;">{{ s.n }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 14px;">Renk</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+            <sc-for list="{{ colorFilters }}" as="c" hint-placeholder-count="4">
+              <button type="button" onClick="{{ c.toggle }}" aria-label="{{ c.name }}" style="width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; background: {{ c.hex }}; box-shadow: {{ c.ring }}; cursor: pointer;"></button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 14px;">Fiyat aralığı</div>
+          <input type="range" min="3000" max="8000" step="50" value="{{ maxPrice }}" onChange="{{ setMax }}" onInput="{{ setMax }}" style="width: 100%; accent-color: #F0EEE7;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #8A928F; margin-top: 10px;"><span>3.000 TL</span><span style="color: #A6ADAA;">{{ maxPriceText }}</span></div>
+        </div>
+        <button type="button" onClick="{{ clearFilters }}" style="align-self: flex-start; min-height: 40px; padding: 0 15px; border-radius: 6px; border: 1px solid rgba(240,238,231,0.14); background: none; color: #8A928F; font-size: 12px; letter-spacing: 0.08em; cursor: pointer;" style-hover="color: #F0EEE7; border-color: rgba(240,238,231,0.3);">Filtreleri temizle</button>
+      </aside>
+
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(240,238,231,0.07);">
+          <button type="button" onClick="{{ toggleFilters }}" style="display: {{ mobileOnly }}; align-items: center; gap: 9px; min-height: 44px; padding: 0 15px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: none; color: #F0EEE7; font-size: 13px; cursor: pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="4" y1="8.5" x2="20" y2="8.5"></line><line x1="4" y1="15.5" x2="20" y2="15.5"></line><circle cx="9.5" cy="8.5" r="2.2"></circle><circle cx="15" cy="15.5" r="2.2"></circle></svg>Filtrele
+          </button>
+          <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A928F; margin-right: auto;">{{ resultCount }} model</span>
+          <select value="{{ sort }}" onChange="{{ setSort }}" aria-label="Sıralama" style="min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #A6ADAA; font-size: 13px; cursor: pointer;">
+            <option value="yeni">Yeni gelenler</option>
+            <option value="artan">Fiyat: artan</option>
+            <option value="azalan">Fiyat: azalan</option>
+          </select>
+        </div>
+
+        <div style="display: grid; gap: clamp(14px, 1.8vw, 22px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));">
+          <sc-for list="{{ list }}" as="p" hint-placeholder-count="6">
+            <div onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="display: flex; flex-direction: column;">
+              <button type="button" onClick="{{ p.go }}" aria-label="{{ p.name }}" style="position: relative; display: block; width: 100%; padding: 0; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; overflow: hidden; background: radial-gradient(56% 42% at 50% 34%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 70%), linear-gradient(178deg, #1B2427 0%, #141C1E 64%, #101719 100%); aspect-ratio: 1 / 1; cursor: pointer; transition: border-color 0.3s ease;" style-hover="border-color: rgba(181,138,69,0.42);">
+                <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #263134 46%, #2A3538 100%);"></div>
+                <img src="{{ p.img1 }}" alt="" style="display: {{ p.imgShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s ease; opacity: {{ p.op1 }};">
+              <img src="{{ p.img2 }}" alt="" style="display: {{ p.img2Show }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s ease; opacity: {{ p.op2 }};">
+              <div style="display: {{ p.phShow }}; position: absolute; inset: 0; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F; text-align: center; padding: 16px;">fotoğraf<br>eklenmedi</div>
+                <div style="position: absolute; inset: 0; display: grid; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #949C99; text-align: center; padding: 16px; transition: opacity 0.4s ease; opacity: {{ p.op2 }};">2. çekim</div>
+                <span style="position: absolute; top: 12px; left: 12px; display: {{ p.tagShow }}; padding: 5px 10px; border-radius: 4px; background: rgba(11,17,19,0.8); border: 1px solid rgba(181,138,69,0.45); color: #D0AA68; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;">{{ p.tag }}</span>
+              </button>
+              <div style="padding: 16px 2px 0; display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" onClick="{{ p.go }}" style="font-size: 15px; font-weight: 500; color: #F0EEE7; line-height: 1.35;" style-hover="color: #D0AA68;">{{ p.name }}</a>
+                <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;">
+                  <span style="font-size: 17px; font-weight: 500; color: #F0EEE7; white-space: nowrap;">{{ p.priceText }}</span>
+                  <span style="display: {{ p.oldShow }}; font-size: 13px; color: #8A928F; text-decoration: line-through; white-space: nowrap;">{{ p.oldText }}</span>
+                </div>
+                <div style="display: flex; gap: 7px;">
+                  <sc-for list="{{ p.colors }}" as="c" hint-placeholder-count="2">
+                    <span style="width: 11px; height: 11px; border-radius: 50%; background: {{ c.hex }}; box-shadow: 0 0 0 1px rgba(240,238,231,0.22);"></span>
+                  </sc-for>
+                </div>
+                <button type="button" onClick="{{ p.quickAdd }}" style="margin-top: 2px; min-height: 46px; border-radius: 8px; border: 1px solid rgba(3,7,8,0.72); background: transparent; color: #D0AA68; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;" style-hover="background: var(--t, #EFEDE6); border-color: var(--t, #EFEDE6); color: #0B1113;">Sepete Ekle</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: {{ emptyShow }}; padding: 70px 20px; text-align: center; color: #8A928F; font-size: 14px;">Bu filtrelerle eşleşen model yok.</div>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Ürün Detay" style="max-width: 1320px; margin: 0 auto; padding: clamp(20px, 3vw, 36px) clamp(16px, 4vw, 48px) {{ pdpPad }};">
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-size: 12px; letter-spacing: 0.06em; color: #8A928F; margin-bottom: clamp(18px, 3vw, 30px);">
+      <a href="#" onClick="{{ goHome }}" style="color: #8A928F;" style-hover="color: #A6ADAA;">Ana Sayfa</a><span>/</span><a href="#" onClick="{{ goList }}" style="color: #8A928F;" style-hover="color: #A6ADAA;">{{ pd.cat }}</a><span>/</span><span style="color: #A6ADAA;">{{ pd.name }}</span>
+    </div>
+
+    <div style="display: grid; gap: clamp(24px, 4vw, 60px); grid-template-columns: {{ pdpCols }}; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid rgba(240,238,231,0.07); background: radial-gradient(58% 44% at 50% 32%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 70%), linear-gradient(178deg, #1B2427 0%, #141C1E 64%, #101719 100%); cursor: zoom-in;">
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #263134 46%, #2A3538 100%);"></div>
+          <img src="{{ galSrc }}" alt="{{ pd.name }}" style="display: {{ galShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+          <div style="display: {{ galEmpty }}; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 11px; pointer-events: none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="color: #8A928F;"><circle cx="11" cy="11" r="6.5"></circle><line x1="15.8" y1="15.8" x2="20.5" y2="20.5"></line><line x1="8.2" y1="11" x2="13.8" y2="11"></line><line x1="11" y1="8.2" x2="11" y2="13.8"></line></svg>
+            <div style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">{{ galLabel }}</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+            <button type="button" onClick="{{ g.pick }}" aria-label="{{ g.label }}" style="position: relative; flex: 1; aspect-ratio: 1 / 1; padding: 0; border-radius: 6px; overflow: hidden; border: 1px solid {{ g.border }}; background: linear-gradient(178deg, #1C2528 0%, #151D1F 100%); cursor: pointer;">
+              <img src="{{ g.src }}" alt="" style="display: {{ g.imgShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+              <div style="display: {{ g.phShow }}; position: absolute; inset: 0; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 9px; letter-spacing: 0.12em; color: #8A928F;">{{ g.short }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 14px;">
+          <span style="width: 24px; height: 1px; background: var(--g, #B58A45);"></span>
+          <span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #D0AA68;">{{ pd.cat }}</span>
+        </div>
+        <h1 style="margin: 0; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -0.02em; line-height: 1.12;">{{ pd.name }}</h1>
+
+        <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 13px; margin: clamp(18px, 3vw, 26px) 0;">
+          <span style="font-size: clamp(26px, 3.2vw, 34px); font-weight: 500; color: #F0EEE7; letter-spacing: -0.01em; white-space: nowrap;">{{ pd.priceText }}</span>
+          <span style="display: {{ pd.oldShow }}; font-size: 15px; color: #8A928F; text-decoration: line-through; white-space: nowrap;">{{ pd.oldText }}</span>
+          <span style="display: {{ pd.oldShow }}; padding: 5px 10px; border-radius: 4px; background: rgba(240,238,231,0.16); border: 1px solid rgba(240,238,231,0.4); color: #D0AA68; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; white-space: nowrap;">{{ pd.discount }}</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px 0; border-top: 1px solid rgba(240,238,231,0.07); border-bottom: 1px solid rgba(240,238,231,0.07);">
+          <sc-for list="{{ pd.quick }}" as="q" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #A6ADAA;">
+              <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--g, #B58A45);"></span>{{ q.text }}
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 24px 0 12px;">
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F;">Beden seçin</div>
+          <button type="button" onClick="{{ openSizeTab }}" style="background: none; border: 0; padding: 0; font-size: 12px; color: #D0AA68; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Numara tablosu</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+          <sc-for list="{{ pdSizes }}" as="s" hint-placeholder-count="7">
+            <button type="button" onClick="{{ s.pick }}" style="min-width: 56px; height: 50px; border-radius: 8px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.color }}; font-size: 15px; cursor: {{ s.cursor }}; opacity: {{ s.opacity }}; text-decoration: {{ s.strike }}; transition: border-color 0.2s ease, background 0.2s ease;">{{ s.n }}</button>
+          </sc-for>
+        </div>
+        <div style="min-height: 20px; margin-top: 10px; font-size: 12px; color: {{ sizeHintColor }};">{{ sizeHint }}</div>
+
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin: 20px 0 12px;">Renk — {{ colorName }}</div>
+        <div style="display: flex; gap: 12px;">
+          <sc-for list="{{ pdColors }}" as="c" hint-placeholder-count="2">
+            <button type="button" onClick="{{ c.pick }}" aria-label="{{ c.name }}" style="width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0; background: {{ c.hex }}; box-shadow: {{ c.ring }}; cursor: pointer;"></button>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 32px);">
+          <div style="display: flex; align-items: center; border: 1px solid rgba(240,238,231,0.14); border-radius: 8px; height: 56px; overflow: hidden;">
+            <button type="button" onClick="{{ dec }}" aria-label="Azalt" style="width: 48px; height: 100%; background: none; border: 0; color: #A6ADAA; font-size: 18px; cursor: pointer;" style-hover="background: rgba(240,238,231,0.05);">−</button>
+            <span style="min-width: 32px; text-align: center; font-size: 15px; color: #F0EEE7;">{{ qty }}</span>
+            <button type="button" onClick="{{ inc }}" aria-label="Arttır" style="width: 48px; height: 100%; background: none; border: 0; color: #A6ADAA; font-size: 18px; cursor: pointer;" style-hover="background: rgba(240,238,231,0.05);">+</button>
+          </div>
+          <button type="button" onClick="{{ addToCart }}" style="flex: 1 1 240px; min-height: 56px; padding: 0 28px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Sepete Ekle</button>
+        </div>
+        <a href="{{ waLink }}" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin-top: 12px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: transparent; color: #A6ADAA; font-size: 13px; letter-spacing: 0.06em; transition: border-color 0.25s ease, color 0.25s ease;" style-hover="border-color: rgba(3,7,8,0.72); color: #F0EEE7;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6a8.4 8.4 0 0 0-7.3 12.6L3.4 20.6l4.5-1.3A8.4 8.4 0 1 0 12 3.6z"></path><path d="M9.2 9.4c0 3 2.4 5.4 5.4 5.4"></path></svg>WhatsApp'tan sipariş ver
+        </a>
+
+        <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-top: 24px; padding: 20px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #131B1D;">
+          <div style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><rect x="1.8" y="7" width="12.4" height="9.5" rx="1.4"></rect><path d="M14.2 10.2h3.4l2.6 3v3.3h-6z"></path><circle cx="6.6" cy="18.6" r="1.7"></circle><circle cx="16.4" cy="18.6" r="1.7"></circle></svg>
+            <div style="font-size: 13px; line-height: 1.55; color: #A6ADAA;">1–3 iş günü kargo<br><span style="color: #8A928F; font-size: 12px;">500 TL üzeri ücretsiz</span></div>
+          </div>
+          <div style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"></path><polyline points="19.5 3.8 19.5 7.6 15.7 7.6"></polyline></svg>
+            <div style="font-size: 13px; line-height: 1.55; color: #A6ADAA;">14 gün değişim<br><span style="color: #8A928F; font-size: 12px;">Numara uymazsa ücretsiz</span></div>
+          </div>
+          <div style="display: flex; gap: 11px; align-items: flex-start;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><rect x="4.2" y="10.5" width="15.6" height="9.6" rx="2"></rect><path d="M8.4 10.5V7.8a3.6 3.6 0 0 1 7.2 0v2.7"></path></svg>
+            <div style="font-size: 13px; line-height: 1.55; color: #A6ADAA;">Güvenli ödeme<br><span style="color: #8A928F; font-size: 12px;">3D Secure korumalı</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top: clamp(28px, 4vw, 40px);">
+          <div style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; border-bottom: 1px solid rgba(240,238,231,0.07);">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+              <button type="button" onClick="{{ t.pick }}" style="flex: none; padding: 13px 12px; background: none; border: 0; border-bottom: 2px solid {{ t.line }}; color: {{ t.color }}; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: color 0.2s ease;">{{ t.name }}</button>
+            </sc-for>
+          </div>
+          <div style="padding: 22px 2px 0; font-size: 15px; line-height: 1.8; color: #A6ADAA; text-wrap: pretty;">
+            <sc-if value="{{ tabAciklama }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0 0 16px;">{{ pd.desc }}</p>
+              <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ pd.specs }}" as="s" hint-placeholder-count="4">
+                  <li>{{ s.text }}</li>
+                </sc-for>
+              </ul>
+            </sc-if>
+            <sc-if value="{{ tabNumara }}" hint-placeholder-val="{{ false }}">
+              <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                  <tr>
+                    <th style="text-align: left; padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.14); color: #F0EEE7; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Numara</th>
+                    <th style="text-align: left; padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.14); color: #F0EEE7; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">İç taban</th>
+                    <th style="text-align: left; padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.14); color: #F0EEE7; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Öneri</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{ sizeTable }}" as="r" hint-placeholder-count="7">
+                    <tr>
+                      <td style="padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.06);">{{ r.n }}</td>
+                      <td style="padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.06);">{{ r.cm }} cm</td>
+                      <td style="padding: 11px 8px; border-bottom: 1px solid rgba(240,238,231,0.06); color: #8A928F;">{{ r.note }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ tabKargo }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0 0 14px;">Siparişler hafta içi 16:00'a kadar aynı gün kargoya verilir. 500 TL üzeri siparişlerde kargo ücretsizdir.</p>
+              <p style="margin: 0 0 14px;">Denenmiş ancak kullanılmamış ürünler, kutusu ve faturasıyla 14 gün içinde ücretsiz değiştirilir veya iade edilir.</p>
+              <p style="margin: 0;">İade süreci için WhatsApp hattımızdan yazmanız yeterli: <a href="{{ waLink }}" target="_blank" rel="noreferrer">0541 484 25 82</a></p>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top: clamp(48px, 6vw, 88px);">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px;">
+        <div>
+          <span style="display: block; width: 26px; height: 1px; background: var(--g, #B58A45); margin-bottom: 14px;"></span>
+          <h2 style="margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em;">Benzer Modeller</h2>
+        </div>
+        <a href="#" onClick="{{ goList }}" style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">Tümü</a>
+      </div>
+      <div style="display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory;">
+        <sc-for list="{{ similar }}" as="p" hint-placeholder-count="5">
+          <div style="flex: 0 0 clamp(170px, 42vw, 230px); scroll-snap-align: start;">
+            <button type="button" onClick="{{ p.go }}" aria-label="{{ p.name }}" style="position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; overflow: hidden; background: radial-gradient(56% 42% at 50% 34%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 70%), linear-gradient(178deg, #1B2427 0%, #141C1E 100%); cursor: pointer; transition: border-color 0.3s ease;" style-hover="border-color: rgba(181,138,69,0.4);">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #243033 50%, #2A3538 100%);"></div>
+              <img src="{{ c.img }}" alt="" style="display: {{ c.imgShow }}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+              <div style="display: {{ c.phShow }}; position: absolute; inset: 0; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A928F;">1:1</div>
+            </button>
+            <div style="padding: 13px 2px 0;">
+              <div style="font-size: 14px; font-weight: 500; line-height: 1.35; color: #F0EEE7;">{{ p.name }}</div>
+              <div style="font-size: 14px; color: #A6ADAA; margin-top: 6px;">{{ p.priceText }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+
+  <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 66; display: {{ stickyShow }}; gap: 12px; align-items: center; padding: 12px 16px 14px; background: rgba(11,17,19,0.97); backdrop-filter: blur(16px); border-top: 1px solid rgba(240,238,231,0.09);">
+    <div style="flex: 1; min-width: 0;">
+      <div style="font-size: 12px; color: #8A928F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ stickyLabel }}</div>
+      <div style="font-size: 17px; font-weight: 500; color: #F0EEE7; margin-top: 2px;">{{ pd.priceText }}</div>
+    </div>
+    <button type="button" onClick="{{ addToCart }}" style="flex: 0 0 auto; min-height: 52px; padding: 0 26px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;" style-hover="background: var(--th, #FBF9F3);">Sepete Ekle</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Sepet" style="max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 48px) clamp(44px, 6vw, 80px);">
+    <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+    <h1 style="margin: 0 0 clamp(22px, 3vw, 32px); font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em;">Sepetim</h1>
+    <div style="display: grid; gap: clamp(20px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ cartItems }}" as="i" hint-placeholder-count="2">
+          <div style="display: flex; gap: 16px; padding: 16px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #172124;">
+            <div style="position: relative; flex: none; width: 92px; height: 92px; border-radius: 6px; overflow: hidden; background: linear-gradient(178deg, #1A2326 0%, #141B1D 100%);">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #222C2F 100%);"></div>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 15px; font-weight: 500; line-height: 1.35; color: #F0EEE7;">{{ i.name }}</div>
+              <div style="font-size: 12px; color: #8A928F; margin-top: 6px;">Numara {{ i.size }} · {{ i.colorName }}</div>
+              <div style="display: flex; align-items: center; gap: 14px; margin-top: 13px;">
+                <div style="display: flex; align-items: center; border: 1px solid rgba(240,238,231,0.12); border-radius: 6px; height: 36px;">
+                  <button type="button" onClick="{{ i.dec }}" aria-label="Azalt" style="width: 34px; height: 100%; background: none; border: 0; color: #A6ADAA; cursor: pointer;">−</button>
+                  <span style="min-width: 24px; text-align: center; font-size: 13px; color: #F0EEE7;">{{ i.qty }}</span>
+                  <button type="button" onClick="{{ i.inc }}" aria-label="Arttır" style="width: 34px; height: 100%; background: none; border: 0; color: #A6ADAA; cursor: pointer;">+</button>
+                </div>
+                <button type="button" onClick="{{ i.remove }}" style="background: none; border: 0; padding: 0; font-size: 12px; color: #8A928F; cursor: pointer;" style-hover="color: #D0AA68;">Kaldır</button>
+              </div>
+            </div>
+            <div style="font-size: 15px; font-weight: 500; color: #F0EEE7; white-space: nowrap;">{{ i.lineText }}</div>
+          </div>
+        </sc-for>
+        <div style="display: {{ cartEmptyShow }}; padding: 60px 20px; text-align: center; border: 1px dashed rgba(240,238,231,0.14); border-radius: 8px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color: #8A928F;"><path d="M8.2 8.5V6.8a3.8 3.8 0 0 1 7.6 0v1.7"></path><rect x="3.8" y="8.5" width="16.4" height="11.7" rx="2"></rect></svg>
+          <p style="margin: 16px 0 20px; font-size: 14px; color: #8A928F;">Sepetiniz henüz boş.</p>
+          <button type="button" onClick="{{ goList }}" style="min-height: 50px; padding: 0 24px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="background: var(--th, #FBF9F3);">Modelleri incele</button>
+        </div>
+      </div>
+
+      <aside style="padding: 24px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #131B1D; position: sticky; top: 92px;">
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 18px;">Özet</div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; color: #8A928F;"><span>Ara toplam</span><span style="color: #F0EEE7;">{{ subtotalText }}</span></div>
+          <div style="display: flex; justify-content: space-between; color: #8A928F;"><span>Kargo</span><span style="color: {{ shipColor }};">{{ shipText }}</span></div>
+          <div style="height: 1px; background: rgba(240,238,231,0.08); margin: 6px 0;"></div>
+          <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; color: #F0EEE7;"><span>Toplam</span><span>{{ totalText }}</span></div>
+        </div>
+        <button type="button" onClick="{{ goCheckout }}" style="width: 100%; min-height: 54px; margin-top: 22px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Ödemeye Geç</button>
+        <p style="margin: 16px 0 0; font-size: 12px; line-height: 1.65; color: #8A928F;">500 TL üzeri siparişlerde kargo bedava · 14 gün içinde ücretsiz değişim</p>
+      </aside>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Ödeme" style="max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 48px) clamp(44px, 6vw, 80px);">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: clamp(26px, 4vw, 36px);">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 11px;">
+          <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.numColor }}; font-size: 12px; display: grid; place-items: center;">{{ s.n }}</span>
+          <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: {{ s.color }};">{{ s.name }}</span>
+          <span style="width: clamp(16px, 6vw, 60px); height: 1px; background: rgba(240,238,231,0.14); display: {{ s.lineShow }};"></span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; gap: clamp(20px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start;">
+      <div>
+        <sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+          <h1 style="margin: 0 0 22px; font-size: clamp(22px, 3vw, 28px);">Teslimat bilgileri</h1>
+          <div style="display: {{ coErrShow }}; margin: -6px 0 18px; padding: 12px 15px; border-radius: 8px; border: 1px solid rgba(208,170,104,0.4); background: rgba(208,170,104,0.08); color: #D0AA68; font-size: 13px; line-height: 1.6;">{{ coErr }}</div>
+          <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Ad Soyad<input type="text" value="{{ co.name }}" onInput="{{ setCoName }}" placeholder="Ad Soyad" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Telefon<input type="tel" value="{{ co.phone }}" onInput="{{ setCoPhone }}" placeholder="0500 000 00 00" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F; grid-column: 1 / -1;">E-posta<input type="email" value="{{ co.mail }}" onInput="{{ setCoMail }}" placeholder="ornek@eposta.com" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F; grid-column: 1 / -1;">Adres<textarea rows="3" value="{{ co.addr }}" onInput="{{ setCoAddr }}" placeholder="Mahalle, sokak, no, daire" style="padding: 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none; resize: vertical;"></textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">İl<input type="text" value="{{ co.il }}" onInput="{{ setCoIl }}" placeholder="İl" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">İlçe<input type="text" value="{{ co.ilce }}" onInput="{{ setCoIlce }}" placeholder="İlçe" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+          </div>
+          <button type="button" onClick="{{ toStep2 }}" style="width: 100%; min-height: 54px; margin-top: 22px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Ödeme adımına geç</button>
+        </sc-if>
+
+        <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+          <h1 style="margin: 0 0 22px; font-size: clamp(22px, 3vw, 28px);">Ödeme</h1>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px;">
+            <button type="button" onClick="{{ payKart }}" style="display: flex; align-items: center; gap: 13px; padding: 17px; border-radius: 8px; border: 1px solid {{ payKartBorder }}; background: {{ payKartBg }}; color: #F0EEE7; font-size: 14px; text-align: left; cursor: pointer;">
+              <span style="width: 16px; height: 16px; border-radius: 50%; border: 1px solid {{ payKartDotBorder }}; display: grid; place-items: center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ payKartDot }};"></span></span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color: #8A928F;"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2"></rect><line x1="2.8" y1="10" x2="21.2" y2="10"></line></svg>Kredi / banka kartı
+            </button>
+            <button type="button" onClick="{{ payKapida }}" style="display: flex; align-items: center; gap: 13px; padding: 17px; border-radius: 8px; border: 1px solid {{ payKapidaBorder }}; background: {{ payKapidaBg }}; color: #F0EEE7; font-size: 14px; text-align: left; cursor: pointer;">
+              <span style="width: 16px; height: 16px; border-radius: 50%; border: 1px solid {{ payKapidaDotBorder }}; display: grid; place-items: center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ payKapidaDot }};"></span></span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color: #8A928F;"><rect x="2.8" y="6.5" width="18.4" height="11" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle></svg>Kapıda ödeme (+25 TL)
+            </button>
+            <button type="button" onClick="{{ payHavale }}" style="display: flex; align-items: center; gap: 13px; padding: 17px; border-radius: 8px; border: 1px solid {{ payHavaleBorder }}; background: {{ payHavaleBg }}; color: #F0EEE7; font-size: 14px; text-align: left; cursor: pointer;">
+              <span style="width: 16px; height: 16px; border-radius: 50%; border: 1px solid {{ payHavaleDotBorder }}; display: grid; place-items: center;"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ payHavaleDot }};"></span></span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #8A928F;"><polyline points="3.2 9.5 12 4.5 20.8 9.5"></polyline><line x1="4.8" y1="19.5" x2="19.2" y2="19.5"></line><line x1="7" y1="12" x2="7" y2="17"></line><line x1="12" y1="12" x2="12" y2="17"></line><line x1="17" y1="12" x2="17" y2="17"></line></svg>Havale / EFT
+            </button>
+          </div>
+          <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); opacity: {{ cardOpacity }};">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F; grid-column: 1 / -1;">Kart numarası<input type="text" placeholder="0000 0000 0000 0000" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Son kullanma<input type="text" placeholder="AA / YY" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">CVV<input type="text" placeholder="123" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+          </div>
+          <div style="display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 12px; color: #8A928F;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><rect x="4.2" y="10.5" width="15.6" height="9.6" rx="2"></rect><path d="M8.4 10.5V7.8a3.6 3.6 0 0 1 7.2 0v2.7"></path></svg>Ödeme bilgileri 3D Secure ile korunur.
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap;">
+            <button type="button" onClick="{{ toStep1 }}" style="min-height: 54px; padding: 0 22px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: none; color: #8A928F; font-size: 13px; letter-spacing: 0.08em; cursor: pointer;" style-hover="color: #F0EEE7;">Geri</button>
+            <button type="button" onClick="{{ placeOrder }}" style="flex: 1 1 220px; min-height: 54px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Siparişi Tamamla — {{ totalText }}</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 48px 28px; border: 1px solid rgba(181,138,69,0.28); border-radius: 8px; background: #131B1D; text-align: center;">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><circle cx="12" cy="12" r="8.5"></circle><polyline points="8.3 12.2 11 14.9 15.9 9.6"></polyline></svg>
+            <h1 style="margin: 18px 0 12px; font-size: clamp(22px, 3vw, 28px);">Siparişiniz alındı</h1>
+            <p style="margin: 0 auto 24px; max-width: 44ch; font-size: 15px; line-height: 1.7; color: #A6ADAA;">Sipariş numaranız <strong style="color: #F0EEE7;">KS-24817</strong>. Kargo takip bilgisi WhatsApp üzerinden gönderilecek.</p>
+            <button type="button" onClick="{{ goList }}" style="min-height: 52px; padding: 0 26px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="background: var(--th, #FBF9F3);">Alışverişe devam et</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside style="display: {{ summaryShow }}; flex-direction: column; padding: 24px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #131B1D;">
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 18px;">Sipariş özeti</div>
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px;">
+          <sc-for list="{{ cartItems }}" as="i" hint-placeholder-count="2">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <div style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: linear-gradient(178deg, #1A2326 0%, #141B1D 100%);"></div>
+              <div style="flex: 1; min-width: 0; font-size: 13px;">
+                <div style="line-height: 1.35; color: #F0EEE7;">{{ i.name }}</div>
+                <div style="font-size: 11px; color: #8A928F; margin-top: 4px;">Numara {{ i.size }} · {{ i.qty }} adet</div>
+              </div>
+              <div style="font-size: 13px; color: #A6ADAA; white-space: nowrap;">{{ i.lineText }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="height: 1px; background: rgba(240,238,231,0.08); margin-bottom: 16px;"></div>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; color: #8A928F;"><span>Ara toplam</span><span style="color: #F0EEE7;">{{ subtotalText }}</span></div>
+          <div style="display: flex; justify-content: space-between; color: #8A928F;"><span>Kargo</span><span style="color: {{ shipColor }};">{{ shipText }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; color: #F0EEE7; margin-top: 6px;"><span>Toplam</span><span>{{ totalText }}</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Atölye">
+    <section style="border-bottom: 1px solid rgba(240,238,231,0.07); background: #0B1113;">
+      <div style="max-width: 940px; margin: 0 auto; padding: clamp(40px, 7vw, 92px) clamp(16px, 4vw, 48px);">
+        <img src="assets/kadir-shoes-logo.png" alt="Kadir Shoes" style="width: clamp(88px, 12vw, 116px); height: auto; mix-blend-mode: lighten; display: block; margin-bottom: 28px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <span style="width: 30px; height: 1px; background: var(--g, #B58A45);"></span>
+          <span style="font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: #D0AA68;">Atölye</span>
+        </div>
+        <h1 style="margin: 0; font-size: clamp(30px, 5vw, 52px); letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance;">Bir çift ayakkabı,<br>bir ustanın imzasıdır</h1>
+        <p style="margin: 26px 0 0; max-width: 58ch; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.75; color: #A6ADAA; text-wrap: pretty;">Deriyi kendimiz seçiyoruz: tam tahıl, bitkisel tabaklı, kalınlığı elle kontrol edilmiş. Kalıbı kesen, sayayı diken ve tabanı çakan eller aynı atölyede çalışıyor. Ürettiğimiz her çift Türkiye'de, kendi tezgâhımızda tamamlanıyor.</p>
+      </div>
+    </section>
+    <section style="max-width: 1140px; margin: 0 auto; padding: clamp(36px, 5vw, 68px) clamp(16px, 4vw, 48px);">
+      <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
+        <div style="position: relative; grid-column: {{ shopSpan }}; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid rgba(240,238,231,0.07); background: linear-gradient(178deg, #1C2528 0%, #151D1F 100%);">
+          <div style="position: absolute; inset: 0; background: radial-gradient(58% 46% at 50% 38%, rgba(150,180,190,0.12) 0%, rgba(150,180,190,0) 72%);"></div>
+          <div style="position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 22px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F; line-height: 1.8;">mağaza fotoğrafı · 16:10<br>vitrin / dış cephe</div>
+        </div>
+        <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; border: 1px solid rgba(240,238,231,0.07); background: linear-gradient(178deg, #1C2528 0%, #151D1F 100%);">
+          <div style="position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F; line-height: 1.8;">tezgâh · usta eli<br>1:1</div>
+        </div>
+      </div>
+      <div style="display: grid; gap: clamp(22px, 3vw, 44px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: clamp(34px, 5vw, 60px);">
+        <sc-for list="{{ craft }}" as="c" hint-placeholder-count="3">
+          <div>
+            <span style="display: block; width: 22px; height: 1px; background: var(--g, #B58A45); margin-bottom: 14px;"></span>
+            <div style="font-size: 16px; font-weight: 500; color: #F0EEE7;">{{ c.title }}</div>
+            <p style="margin: 9px 0 0; font-size: 14px; line-height: 1.7; color: #8A928F; text-wrap: pretty;">{{ c.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="İletişim" style="max-width: 1140px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px) clamp(44px, 6vw, 80px);">
+    <span style="display: block; width: 30px; height: 1px; background: var(--g, #B58A45); margin-bottom: 16px;"></span>
+    <h1 style="margin: 0 0 clamp(24px, 3vw, 34px); font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.02em;">İletişim</h1>
+    <div style="display: grid; gap: clamp(20px, 3vw, 44px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <a href="tel:+905414842582" style="display: flex; gap: 15px; align-items: flex-start; padding: 20px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #172124; color: #F0EEE7; transition: border-color 0.25s ease;" style-hover="border-color: rgba(181,138,69,0.4); color: #F0EEE7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><path d="M6.6 3.8h3.1l1.5 3.9-2 1.4a10.6 10.6 0 0 0 5.7 5.7l1.4-2 3.9 1.5v3.1a1.8 1.8 0 0 1-1.8 1.8C11.5 19.2 4.8 12.5 4.8 5.6a1.8 1.8 0 0 1 1.8-1.8z"></path></svg>
+          <div><div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">Telefon</div><div style="font-size: 16px; margin-top: 6px;">0541 484 25 82</div></div>
+        </a>
+        <a href="{{ waLink }}" target="_blank" rel="noreferrer" style="display: flex; gap: 15px; align-items: flex-start; padding: 20px; border: 1px solid rgba(240,238,231,0.4); border-radius: 8px; background: rgba(240,238,231,0.09); color: #F0EEE7; transition: background 0.25s ease;" style-hover="background: rgba(240,238,231,0.16); color: #F0EEE7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #D0AA68;"><path d="M12 3.6a8.4 8.4 0 0 0-7.3 12.6L3.4 20.6l4.5-1.3A8.4 8.4 0 1 0 12 3.6z"></path><path d="M9.2 9.4c0 3 2.4 5.4 5.4 5.4"></path></svg>
+          <div><div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">WhatsApp</div><div style="font-size: 16px; margin-top: 6px;">Sipariş ve iade için yazın</div></div>
+        </a>
+        <div style="display: flex; gap: 15px; align-items: flex-start; padding: 20px; border: 1px dashed rgba(240,238,231,0.16); border-radius: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #8A928F;"><path d="M12 20.8s6.6-6 6.6-10.4a6.6 6.6 0 1 0-13.2 0C5.4 14.8 12 20.8 12 20.8z"></path><circle cx="12" cy="10.2" r="2.4"></circle></svg>
+          <div><div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">Mağaza adresi</div><div style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.7; margin-top: 7px; color: #8A928F;">adres eklenecek — mahalle,<br>cadde, no / ilçe, il</div></div>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: flex-start; padding: 20px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #172124;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><circle cx="12" cy="12" r="8.5"></circle><polyline points="12 7.2 12 12 15.6 14.2"></polyline></svg>
+          <div><div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F;">Çalışma saatleri</div><div style="font-size: 15px; line-height: 1.7; margin-top: 6px; color: #A6ADAA;">Pazartesi – Cumartesi 09:00 – 19:30<br>Pazar kapalı</div></div>
+        </div>
+        <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid rgba(240,238,231,0.07); background: #131B1D;">
+          <div style="position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, rgba(240,238,231,0.04) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, rgba(240,238,231,0.04) 0 1px, transparent 1px 28px);"></div>
+          <div style="position: absolute; inset: 0; display: grid; place-items: center; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8A928F; text-align: center; padding: 18px;">harita — adres girilince gömülecek</div>
+        </div>
+      </div>
+
+      <div style="padding: 24px; border: 1px solid rgba(240,238,231,0.07); border-radius: 8px; background: #131B1D;">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 20px;">Bize yazın</div>
+          <div style="display: grid; gap: 14px;">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Adınız<input type="text" value="{{ cf.name }}" onInput="{{ setCfName }}" placeholder="Adınız soyadınız" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Telefon veya e-posta<input type="text" value="{{ cf.contact }}" onInput="{{ setCfContact }}" placeholder="Size nasıl dönelim?" style="min-height: 52px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none;"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A928F;">Mesajınız<textarea rows="5" value="{{ cf.msg }}" onInput="{{ setCfMsg }}" placeholder="Numara, stok veya iade sorunuz" style="padding: 14px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: #172124; color: #F0EEE7; font-size: 15px; letter-spacing: normal; text-transform: none; resize: vertical;"></textarea></label>
+            <button type="button" onClick="{{ sendForm }}" style="min-height: 54px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Mesajı Gönder</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 48px 12px; text-align: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--g, #B58A45);"><polygon points="20.5 4 3.5 11 10.5 13.5 13 20.5"></polygon><line x1="20.5" y1="4" x2="10.5" y2="13.5"></line></svg>
+            <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #F0EEE7;">Mesajınız bize ulaştı.<br><span style="color: #8A928F; font-size: 14px;">En kısa sürede dönüş yapacağız.</span></p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <footer style="border-top: 1px solid rgba(240,238,231,0.07); background: #0E1517; margin-top: clamp(32px, 5vw, 60px);">
+    <div style="max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 60px) clamp(16px, 4vw, 48px) 26px; display: grid; gap: clamp(26px, 4vw, 48px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));">
+      <div>
+        <img src="assets/kadir-shoes-logo.png" alt="Kadir Shoes" style="width: 84px; height: auto; mix-blend-mode: lighten; display: block; margin-bottom: 16px;">
+        <p style="margin: 0; max-width: 32ch; font-size: 14px; line-height: 1.75; color: #8A928F;">Hakiki deriden, el dikişiyle üretilen klasik erkek ayakkabısı ve botlar.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;">
+          <a href="https://instagram.com/kadir.shoes" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(240,238,231,0.12); color: #A6ADAA; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: border-color 0.25s ease, color 0.25s ease;" style-hover="border-color: rgba(181,138,69,0.5); color: #F0EEE7;">Instagram</a>
+          <a href="https://facebook.com/baytemirkadir" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(240,238,231,0.12); color: #A6ADAA; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: border-color 0.25s ease, color 0.25s ease;" style-hover="border-color: rgba(181,138,69,0.5); color: #F0EEE7;">Facebook</a>
+          <a href="{{ waLink }}" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(240,238,231,0.45); color: #D0AA68; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.25s ease;" style-hover="background: rgba(240,238,231,0.14); color: #D0AA68;">WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #D0AA68; margin-bottom: 16px;">Koleksiyon</div>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 14px;">
+          <a href="#" onClick="{{ goKlasik }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">Klasik Oxford</a>
+          <a href="#" onClick="{{ goLoafer }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">Loafer &amp; Makosen</a>
+          <a href="#" onClick="{{ goBot }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">Bot &amp; Postal</a>
+          <a href="#" onClick="{{ goList }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">Tüm modeller</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #D0AA68; margin-bottom: 16px;">Yardım</div>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #8A928F;">
+          <span>Kargo: 1–3 iş günü</span>
+          <span>500 TL üzeri kargo bedava</span>
+          <span>14 gün ücretsiz değişim</span>
+          <a href="#" onClick="{{ goContact }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">İade talebi oluştur</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #D0AA68; margin-bottom: 16px;">İletişim</div>
+        <div style="display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #8A928F;">
+          <a href="tel:+905414842582" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">0541 484 25 82</a>
+          <span>Pzt–Cmt 09:00–19:30</span>
+          <a href="#" onClick="{{ goAbout }}" style="color: #A6ADAA;" style-hover="color: #F0EEE7;">Atölye</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1320px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) {{ footPad }}; border-top: 1px solid rgba(240,238,231,0.06); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A928F;">
+      <span>© 2026 Kadir Shoes</span>
+      <span>Türkiye'de üretildi</span>
+    </div>
+  </footer>
+
+  <nav style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 64; display: {{ bottomNav }}; background: rgba(14,21,23,0.97); backdrop-filter: blur(16px); border-top: 1px solid rgba(240,238,231,0.08);">
+    <div style="display: flex;">
+      <button type="button" onClick="{{ goHome }}" style="flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; border: 0; color: {{ navHome }}; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 11 12 4.5 20 11"></polyline><path d="M6.2 10v9.5h11.6V10"></path></svg>
+        <span style="font-size: 10px; letter-spacing: 0.1em;">Ana Sayfa</span>
+      </button>
+      <button type="button" onClick="{{ goList }}" style="flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; border: 0; color: {{ navList }}; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="6.4" height="6.4" rx="1.2"></rect><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.2"></rect><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.2"></rect><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.2"></rect></svg>
+        <span style="font-size: 10px; letter-spacing: 0.1em;">Modeller</span>
+      </button>
+      <button type="button" onClick="{{ goCart }}" style="flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; border: 0; color: {{ navCart }}; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.5V6.8a3.8 3.8 0 0 1 7.6 0v1.7"></path><rect x="3.8" y="8.5" width="16.4" height="11.7" rx="2"></rect></svg>
+        <span style="font-size: 10px; letter-spacing: 0.1em;">Sepet</span>
+      </button>
+      <button type="button" onClick="{{ goContact }}" style="flex: 1; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; border: 0; color: {{ navContact }}; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 11.6c0 4.1-3.8 7.4-8.4 7.4a9.6 9.6 0 0 1-2.6-.35L5 20l1.1-3.2A7 7 0 0 1 3.6 11.6c0-4.1 3.8-7.4 8.4-7.4s8.4 3.3 8.4 7.4z"></path></svg>
+        <span style="font-size: 10px; letter-spacing: 0.1em;">İletişim</span>
+      </button>
+    </div>
+  </nav>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeMenu }}" style="position: fixed; inset: 0; z-index: 90; background: rgba(3,7,8,0.72); backdrop-filter: blur(3px);"></div>
+    <div style="position: fixed; top: 0; left: 0; bottom: 0; z-index: 91; width: min(85vw, 340px); background: #0B1113; border-right: 1px solid rgba(240,238,231,0.08); padding: 22px; display: flex; flex-direction: column; gap: 6px; animation: ksUp 0.28s ease both;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+        <img src="assets/kadir-shoes-logo.png" alt="Kadir Shoes" style="height: 30px; width: auto; mix-blend-mode: lighten;">
+        <button type="button" onClick="{{ closeMenu }}" aria-label="Kapat" style="width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; border-radius: 8px; color: #A6ADAA; cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <sc-for list="{{ menuLinks }}" as="m" hint-placeholder-count="6">
+        <button type="button" onClick="{{ m.go }}" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid rgba(240,238,231,0.06); color: #F0EEE7; font-size: 15px; letter-spacing: 0.06em; text-align: left; cursor: pointer;" style-hover="color: #D0AA68;">{{ m.name }}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: #8A928F;"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="9.5 7 17 7 17 14.5"></polyline></svg>
+        </button>
+      </sc-for>
+      <a href="{{ waLink }}" target="_blank" rel="noreferrer" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 8px; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;" style-hover="background: var(--th, #FBF9F3); color: #0B1113;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6a8.4 8.4 0 0 0-7.3 12.6L3.4 20.6l4.5-1.3A8.4 8.4 0 1 0 12 3.6z"></path><path d="M9.2 9.4c0 3 2.4 5.4 5.4 5.4"></path></svg>WhatsApp
+      </a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleFilters }}" style="position: fixed; inset: 0; z-index: 90; background: rgba(3,7,8,0.72);"></div>
+    <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 91; max-height: 85vh; overflow-y: auto; background: #0B1113; border-top: 1px solid rgba(240,238,231,0.1); border-radius: 10px 10px 0 0; padding: 20px 20px 30px; animation: ksUp 0.3s ease both;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #F0EEE7;">Filtrele</span>
+        <button type="button" onClick="{{ toggleFilters }}" aria-label="Kapat" style="width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: #A6ADAA; cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 13px;">Kategori</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="3">
+              <button type="button" onClick="{{ c.toggle }}" style="min-height: 44px; padding: 0 15px; border-radius: 8px; border: 1px solid {{ c.box }}; background: {{ c.chipBg }}; color: {{ c.color }}; font-size: 13px; cursor: pointer;">{{ c.name }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 13px;">Numara</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ sizeFilters }}" as="s" hint-placeholder-count="10">
+              <button type="button" onClick="{{ s.toggle }}" style="min-width: 48px; height: 46px; border-radius: 8px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.color }}; font-size: 14px; cursor: pointer;">{{ s.n }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 13px;">Renk</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 11px;">
+            <sc-for list="{{ colorFilters }}" as="c" hint-placeholder-count="4">
+              <button type="button" onClick="{{ c.toggle }}" aria-label="{{ c.name }}" style="width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0; background: {{ c.hex }}; box-shadow: {{ c.ring }}; cursor: pointer;"></button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A928F; margin-bottom: 13px;">En yüksek fiyat — {{ maxPriceText }}</div>
+          <input type="range" min="3000" max="8000" step="50" value="{{ maxPrice }}" onChange="{{ setMax }}" onInput="{{ setMax }}" style="width: 100%; accent-color: #F0EEE7;">
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button type="button" onClick="{{ clearFilters }}" style="min-height: 50px; padding: 0 18px; border-radius: 8px; border: 1px solid rgba(240,238,231,0.14); background: none; color: #8A928F; font-size: 13px; cursor: pointer;">Temizle</button>
+          <button type="button" onClick="{{ toggleFilters }}" style="flex: 1; min-height: 50px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;" style-hover="background: var(--th, #FBF9F3);">{{ resultCount }} modeli göster</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position: fixed; inset: 0; z-index: 90; background: rgba(3,7,8,0.72); backdrop-filter: blur(3px);"></div>
+    <div style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 91; width: min(92vw, 410px); background: #0B1113; border-left: 1px solid rgba(240,238,231,0.08); display: flex; flex-direction: column; animation: ksUp 0.28s ease both;">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid rgba(240,238,231,0.07);">
+        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #F0EEE7;">Sepet · {{ cartCount }}</span>
+        <button type="button" onClick="{{ closeDrawer }}" aria-label="Kapat" style="width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: #A6ADAA; cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px;">
+        <sc-for list="{{ cartItems }}" as="i" hint-placeholder-count="2">
+          <div style="display: flex; gap: 13px;">
+            <div style="position: relative; flex: none; width: 70px; height: 70px; border-radius: 6px; overflow: hidden; background: linear-gradient(178deg, #1A2326 0%, #141B1D 100%);">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(180deg, rgba(34,44,47,0) 0%, #222C2F 100%);"></div>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 14px; font-weight: 500; line-height: 1.35; color: #F0EEE7;">{{ i.name }}</div>
+              <div style="font-size: 11px; color: #8A928F; margin-top: 5px;">Numara {{ i.size }} · {{ i.qty }} adet</div>
+              <button type="button" onClick="{{ i.remove }}" style="margin-top: 8px; background: none; border: 0; padding: 0; font-size: 11px; color: #8A928F; cursor: pointer;" style-hover="color: #D0AA68;">Kaldır</button>
+            </div>
+            <div style="font-size: 14px; color: #A6ADAA; white-space: nowrap;">{{ i.lineText }}</div>
+          </div>
+        </sc-for>
+        <div style="display: {{ cartEmptyShow }}; padding: 44px 0; text-align: center; font-size: 14px; color: #8A928F;">Sepetiniz boş.</div>
+      </div>
+      <div style="padding: 18px 20px 22px; border-top: 1px solid rgba(240,238,231,0.07);">
+        <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; color: #F0EEE7; margin-bottom: 16px;"><span>Toplam</span><span>{{ totalText }}</span></div>
+        <button type="button" onClick="{{ goCart }}" style="width: 100%; min-height: 54px; border-radius: 8px; border: 0; background: var(--t, #EFEDE6); color: #0B1113; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s ease;" style-hover="background: var(--th, #FBF9F3);">Sepete Git</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="position: fixed; left: 50%; transform: translateX(-50%); bottom: {{ toastBottom }}; z-index: 95; display: {{ toastShow }}; align-items: center; gap: 11px; padding: 14px 20px; border-radius: 8px; background: #172124; border: 1px solid rgba(240,238,231,0.5); color: #F0EEE7; font-size: 13px; font-weight: 500; box-shadow: 0 16px 40px rgba(0,0,0,0.6); animation: ksUp 0.25s ease both;">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D0AA68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"></circle><polyline points="8.3 12.2 11 14.9 15.9 9.6"></polyline></svg>Sepete eklendi
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    ready: false, data: null,
+    page: 'home', pid: null, size: null, color: 0, qty: 1, tab: 'aciklama',
+    gal: 0, cart: [], drawer: false, menu: false, filters: false, step: 1,
+    sort: 'yeni', fSizes: [], fCats: [], fColors: [], maxPrice: 20000,
+    hover: null, sent: false, pay: 'kart', toast: false, w: 1440, sizeErr: false,
+    co: { name: '', phone: '', mail: '', addr: '', il: '', ilce: '' }, coErr: '',
+    cf: { name: '', contact: '', msg: '' },
+    lastOrder: null
+  };
+
+  componentDidMount() {
+    this.setState({ ready: true, data: KS.load() });
+    // Panelde bir değişiklik olursa (aynı veya başka sekmede) vitrin kendini tazeler
+    KS.onChange((d) => this.setState({ data: d }));
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this.toastT);
+  }
+
+  /* Sitede yalnızca yayındaki ürünler görünür. Taslaklar gizli kalır. */
+  live() {
+    const d = this.state.data;
+    if (!d) return [];
+    return d.products.filter(p => p.status === 'Yayında');
+  }
+  cats() { return (this.state.data && this.state.data.cats) || []; }
+  settings() { return (this.state.data && this.state.data.settings) || {}; }
+  catName(key) {
+    const hit = this.cats().filter(c => c.key === key)[0];
+    return hit ? hit.name : 'Tüm Modeller';
+  }
+
+  fmt(n) { return KS.fmt(n); }
+  find(id) {
+    const list = this.live();
+    return list.filter(p => p.id === id)[0] || list[0] || null;
+  }
+  nav(page, extra) {
+    this.setState(Object.assign({ page: page, menu: false, drawer: false, filters: false }, extra || {}));
+    window.scrollTo(0, 0);
+  }
+  openProduct(id) { this.nav('product', { pid: id, size: null, color: 0, qty: 1, tab: 'aciklama', gal: 0, sizeErr: false }); }
+  ping() {
+    clearTimeout(this.toastT);
+    this.setState({ toast: true });
+    this.toastT = setTimeout(() => this.setState({ toast: false }), 1900);
+  }
+  add(id, size, qty, color) {
+    if (!size) return;
+    const cart = this.state.cart.slice();
+    const key = id + '-' + size + '-' + color;
+    const hit = cart.filter(c => c.key === key)[0];
+    if (hit) hit.qty += qty; else cart.push({ key: key, id: id, size: size, qty: qty, color: color });
+    this.setState({ cart: cart });
+    this.ping();
+  }
+  toggleIn(field, val) {
+    const arr = this.state[field].slice();
+    const i = arr.indexOf(val);
+    if (i > -1) arr.splice(i, 1); else arr.push(val);
+    this.setState({ [field]: arr });
+  }
+  setCo(k, v) { this.setState({ co: Object.assign({}, this.state.co, { [k]: v }), coErr: '' }); }
+  setCf(k, v) { this.setState({ cf: Object.assign({}, this.state.cf, { [k]: v }) }); }
+
+  cardOf(p) {
+    const on = this.state.hover === p.id;
+    const ph = p.photos || [];
+    const has = ph.length > 0;
+    const two = ph.length > 1;
+    return {
+      id: p.id, name: p.name, tag: p.tag || '', tagShow: p.tag ? 'inline-block' : 'none',
+      priceText: this.fmt(p.price), oldText: p.old ? this.fmt(p.old) : '', oldShow: p.old ? 'inline' : 'none',
+      colors: (p.colors || []).map(c => ({ hex: c[1], name: c[0] })),
+      img1: ph[0] || '', img2: ph[1] || '',
+      imgShow: has ? 'block' : 'none',
+      img2Show: two ? 'block' : 'none',
+      phShow: has ? 'none' : 'grid',
+      op1: (two && on) ? 0 : 1,
+      op2: (two && on) ? 1 : 0,
+      enter: () => this.setState({ hover: p.id }),
+      leave: () => this.setState({ hover: null }),
+      go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProduct(p.id); },
+      quickAdd: () => {
+        const stok = KS.sizesInStock(p);
+        if (!stok.length) { this.openProduct(p.id); return; }
+        this.add(p.id, stok[0], 1, 0);
+      }
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    if (!s.ready || !s.data) return { isHome: false, isList: false, isProduct: false, isCart: false, isCheckout: false, isAbout: false, isContact: false, storeEmpty: false };
+
+    const mob = s.w < 900;
+    const set = this.settings();
+    const all = this.live();
+    const p = this.find(s.pid);
+    const isProduct = s.page === 'product' && !!p;
+
+    const sub = s.cart.reduce((t, c) => { const it = this.find(c.id); return t + (it ? it.price * c.qty : 0); }, 0);
+    const freeOver = Number(set.freeShipOver) || 0;
+    const shipCost = Number(set.shipCost) || 0;
+    const ship = sub > 0 && sub < freeOver ? shipCost : 0;
+    const free = sub === 0 || ship === 0;
+
+    const activeCat = s.fCats.length === 1 ? s.fCats[0] : null;
+
+    let list = all.filter(x =>
+      (s.fCats.length === 0 || s.fCats.indexOf(x.cat) > -1) &&
+      (s.fSizes.length === 0 || s.fSizes.some(n => KS.sizesInStock(x).indexOf(n) > -1)) &&
+      (s.fColors.length === 0 || s.fColors.some(h => (x.colors || []).some(c => c[1] === h))) &&
+      x.price <= s.maxPrice
+    );
+    if (s.sort === 'artan') list = list.slice().sort((a, b) => a.price - b.price);
+    if (s.sort === 'azalan') list = list.slice().sort((a, b) => b.price - a.price);
+    if (s.sort === 'yeni') list = list.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
+
+    const teal = '#EFEDE6', tealH = '#FBF9F3', gold = '#B58A45';
+    const head = '#F0EEE7', body = '#A6ADAA', mute = '#8A928F';
+    const navOn = (a) => a ? teal : mute;
+    const linkOn = (a) => a ? head : body;
+    const underOn = (a) => a ? teal : 'transparent';
+    const payOf = (k) => ({
+      border: s.pay === k ? teal : 'rgba(240,238,231,0.12)',
+      bg: s.pay === k ? 'rgba(240,238,231,0.1)' : '#172124',
+      dot: s.pay === k ? teal : 'transparent',
+      dotBorder: s.pay === k ? teal : 'rgba(240,238,231,0.28)'
+    });
+    const pk = payOf('kart'), pd2 = payOf('kapida'), ph = payOf('havale');
+
+    // ürün detayı için güvenli varsayılanlar (mağaza boşsa p null olabilir)
+    const pPhotos = p ? (p.photos || []) : [];
+    const pInStock = p ? KS.sizesInStock(p) : [];
+    const pOut = p ? KS.sizesOut(p) : [];
+    const pSizes = p ? (p.activeSizes && p.activeSizes.length ? p.activeSizes : pInStock) : [];
+    const shownSizes = pSizes.length ? pSizes.slice().sort((a, b) => a - b) : [39, 40, 41, 42, 43, 44, 45];
+
+    const wa = set.whatsapp || '905414842582';
+    const waMsg = p ? ('Merhaba, ' + p.name + ' hakkında bilgi almak istiyorum.') : 'Merhaba, ürünleriniz hakkında bilgi almak istiyorum.';
+
+    const catList = this.cats().map(c => ({
+      key: c.key, name: c.name,
+      count: all.filter(x => x.cat === c.key).length,
+      go: () => this.nav('list', { fCats: [c.key] })
+    })).filter(c => c.count > 0);
+
+    return {
+      accent: teal, accentHover: tealH, gold: gold,
+      showBar: set.showBar !== false,
+      barText: set.barText || '',
+      showInsta: !!set.instagram,
+      instaLink: 'https://instagram.com/' + (set.instagram || 'kadir.shoes'),
+      telLink: 'tel:' + (set.phone || '+905414842582'),
+      waLink: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(waMsg),
+
+      /* mağaza hiç ürün yokken */
+      storeEmpty: all.length === 0,
+      storeEmptyShow: all.length === 0 ? 'block' : 'none',
+      hasProducts: all.length > 0,
+
+      mobileOnly: mob ? 'flex' : 'none',
+      desktopOnly: mob ? 'none' : 'flex',
+      desktopOnlyInline: mob ? 'none' : 'inline',
+      bottomNav: mob && !isProduct ? 'block' : 'none',
+      stickyShow: mob && isProduct ? 'flex' : 'none',
+      pdpPad: mob ? '110px' : 'clamp(44px, 6vw, 80px)',
+      footPad: mob ? '84px' : '24px',
+      toastBottom: mob ? '150px' : '32px',
+      heroCols: mob ? '1fr' : 'minmax(0, 0.9fr) minmax(0, 1.1fr)',
+      heroRatio: mob ? '4 / 3.2' : '4 / 3.5',
+      heroTextOrder: mob ? 2 : 1,
+      heroImgOrder: mob ? 1 : 2,
+      listCols: mob ? '1fr' : '242px minmax(0, 1fr)',
+      pdpCols: mob ? '1fr' : 'minmax(0, 1.05fr) minmax(0, 1fr)',
+      sidebarDisplay: mob ? 'none' : 'flex',
+      shopSpan: mob ? 'auto' : 'span 2',
+
+      isHome: s.page === 'home', isList: s.page === 'list', isProduct: isProduct,
+      isCart: s.page === 'cart', isCheckout: s.page === 'checkout', isAbout: s.page === 'about',
+      isContact: s.page === 'contact',
+
+      linkHome: linkOn(s.page === 'home'), underHome: underOn(s.page === 'home'),
+      linkKlasik: linkOn(s.page === 'list' && s.fCats.indexOf('klasik') > -1), underKlasik: underOn(s.page === 'list' && s.fCats.indexOf('klasik') > -1),
+      linkBot: linkOn(s.page === 'list' && s.fCats.indexOf('bot') > -1), underBot: underOn(s.page === 'list' && s.fCats.indexOf('bot') > -1),
+      linkAbout: linkOn(s.page === 'about'), underAbout: underOn(s.page === 'about'),
+      linkContact: linkOn(s.page === 'contact'), underContact: underOn(s.page === 'contact'),
+      navHome: navOn(s.page === 'home'),
+      navList: navOn(s.page === 'list' || isProduct),
+      navCart: navOn(s.page === 'cart' || s.page === 'checkout'),
+      navContact: navOn(s.page === 'contact'),
+
+      goHome: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('home'); },
+      goList: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('list', { fCats: [] }); },
+      goKlasik: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('list', { fCats: ['klasik'] }); },
+      goLoafer: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('list', { fCats: ['loafer'] }); },
+      goBot: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('list', { fCats: ['bot'] }); },
+      goCart: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('cart'); },
+      goCheckout: () => this.nav('checkout', { step: 1, coErr: '' }),
+      goAbout: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('about'); },
+      goContact: (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav('contact', { sent: false }); },
+
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
+      menuOpen: s.menu,
+      menuLinks: [{ name: 'Ana Sayfa', go: () => this.nav('home') }]
+        .concat(catList.map(c => ({ name: c.name, go: () => this.nav('list', { fCats: [c.key] }) })))
+        .concat([{ name: 'Atölye', go: () => this.nav('about') }, { name: 'İletişim', go: () => this.nav('contact') }]),
+
+      openDrawer: () => this.setState({ drawer: true }),
+      closeDrawer: () => this.setState({ drawer: false }),
+      drawerOpen: s.drawer,
+      cartCount: s.cart.reduce((t, c) => t + c.qty, 0),
+      cartBadge: s.cart.length ? 'flex' : 'none',
+      cartEmptyShow: s.cart.length ? 'none' : 'block',
+      cartItems: s.cart.map(c => {
+        const it = this.find(c.id);
+        if (!it) return { name: 'Ürün kaldırıldı', size: c.size, qty: c.qty, colorName: '', lineText: '', img: '', imgShow: 'none', phShow: 'grid', inc: () => {}, dec: () => {}, remove: () => this.setState({ cart: s.cart.filter(x => x.key !== c.key) }) };
+        const cph = (it.photos || [])[0] || '';
+        return {
+          name: it.name, size: c.size, qty: c.qty,
+          colorName: it.colors[c.color] ? it.colors[c.color][0] : '',
+          lineText: this.fmt(it.price * c.qty),
+          img: cph, imgShow: cph ? 'block' : 'none', phShow: cph ? 'none' : 'grid',
+          inc: () => { const cart = s.cart.map(x => x.key === c.key ? Object.assign({}, x, { qty: x.qty + 1 }) : x); this.setState({ cart: cart }); },
+          dec: () => { const cart = s.cart.map(x => x.key === c.key ? Object.assign({}, x, { qty: Math.max(1, x.qty - 1) }) : x); this.setState({ cart: cart }); },
+          remove: () => this.setState({ cart: s.cart.filter(x => x.key !== c.key) })
+        };
+      }),
+      subtotalText: this.fmt(sub),
+      shipText: free ? 'Ücretsiz' : this.fmt(ship),
+      shipColor: free ? '#D0AA68' : head,
+      totalText: this.fmt(sub + ship),
+      toastShow: s.toast ? 'inline-flex' : 'none',
+
+      cats: catList,
+      featured: all.slice()
+        .sort((a, b) => (b.updated || 0) - (a.updated || 0))
+        .slice(0, 8).map(x => this.cardOf(x)),
+      insta: [],
+      reviews: [],
+      craft: [
+        { title: 'Deri seçimi', body: 'Tam tahıl, bitkisel tabaklı deri. Kalınlık ve esneklik elle kontrol edilir.' },
+        { title: 'El dikişi', body: 'Saya ve taban dikişi elde yapılır; makine dikişi yerine iğne izi bırakır.' },
+        { title: 'Türkiye üretimi', body: 'Kalıptan kutuya kadar tüm süreç kendi atölyemizde tamamlanır.' }
+      ],
+
+      listTitle: activeCat ? this.catName(activeCat) : 'Tüm Modeller',
+      list: list.map(x => this.cardOf(x)),
+      resultCount: list.length,
+      emptyShow: list.length ? 'none' : 'block',
+      sort: s.sort,
+      setSort: (e) => this.setState({ sort: e.target.value }),
+      filtersOpen: s.filters,
+      toggleFilters: () => this.setState({ filters: !s.filters }),
+      clearFilters: () => this.setState({ fCats: [], fSizes: [], fColors: [], maxPrice: 20000 }),
+      maxPrice: s.maxPrice,
+      maxPriceText: this.fmt(s.maxPrice),
+      setMax: (e) => this.setState({ maxPrice: Number(e.target.value) }),
+      catFilters: catList.map(c => {
+        const on = s.fCats.indexOf(c.key) > -1;
+        return {
+          name: c.name, toggle: () => this.toggleIn('fCats', c.key),
+          color: on ? head : body,
+          box: on ? teal : 'rgba(240,238,231,0.22)',
+          fill: on ? teal : 'transparent',
+          chipBg: on ? 'rgba(240,238,231,0.14)' : 'transparent'
+        };
+      }),
+      sizeFilters: KS.SIZES.map(n => {
+        const on = s.fSizes.indexOf(n) > -1;
+        return {
+          n: n, toggle: () => this.toggleIn('fSizes', n),
+          border: on ? teal : 'rgba(240,238,231,0.14)',
+          bg: on ? 'rgba(240,238,231,0.14)' : 'transparent',
+          color: on ? head : body
+        };
+      }),
+      colorFilters: (function (products) {
+        const seen = {}, out = [];
+        products.forEach(x => (x.colors || []).forEach(c => { if (!seen[c[1]]) { seen[c[1]] = 1; out.push(c); } }));
+        return out.slice(0, 8);
+      })(all).map(c => {
+        const on = s.fColors.indexOf(c[1]) > -1;
+        return {
+          name: c[0], hex: c[1], toggle: () => this.toggleIn('fColors', c[1]),
+          ring: on ? '0 0 0 2px ' + teal : '0 0 0 1px rgba(240,238,231,0.2)'
+        };
+      }),
+
+      pd: {
+        name: p ? p.name : '', cat: p ? this.catName(p.cat) : '', desc: p ? p.desc : '',
+        priceText: p ? this.fmt(p.price) : '', oldText: (p && p.old) ? this.fmt(p.old) : '',
+        oldShow: (p && p.old) ? 'inline-flex' : 'none',
+        discount: (p && p.old) ? '%' + Math.round((1 - p.price / p.old) * 100) + ' indirim' : '',
+        quick: p ? (p.specs || []).slice(0, 3).map(t => ({ text: t })) : [],
+        specs: p ? (p.specs || []).map(t => ({ text: t })) : []
+      },
+      stickyLabel: p ? (s.size ? p.name + ' · Numara ' + s.size : p.name) : '',
+      galSrc: pPhotos[s.gal] || pPhotos[0] || '',
+      galShow: pPhotos.length ? 'block' : 'none',
+      galEmpty: pPhotos.length ? 'none' : 'flex',
+      gallery: [['ön', 'ön görünüm'], ['yan', 'yan profil'], ['taban', 'taban detayı'], ['detay', 'dikiş detayı']].map((g, i) => ({
+        short: g[0], label: g[1],
+        src: pPhotos[i] || '',
+        imgShow: pPhotos[i] ? 'block' : 'none',
+        phShow: pPhotos[i] ? 'none' : 'grid',
+        border: s.gal === i ? teal : 'rgba(240,238,231,0.1)',
+        pick: () => this.setState({ gal: i })
+      })),
+      galLabel: pPhotos.length ? '' : 'fotoğraf eklenmedi',
+      pdSizes: shownSizes.map(n => {
+        const ok = pInStock.indexOf(n) > -1;
+        const on = s.size === n;
+        return {
+          n: n,
+          border: on ? teal : 'rgba(240,238,231,0.14)',
+          bg: on ? 'rgba(240,238,231,0.16)' : 'transparent',
+          color: ok ? (on ? head : body) : mute,
+          opacity: ok ? 1 : 0.45,
+          cursor: ok ? 'pointer' : 'not-allowed',
+          strike: ok ? 'none' : 'line-through',
+          pick: () => { if (ok) this.setState({ size: n, sizeErr: false }); }
+        };
+      }),
+      sizeHint: s.sizeErr ? 'Devam etmek için bir numara seçin.'
+        : (s.size ? 'Numara ' + s.size + ' stokta.'
+        : (pInStock.length ? 'Stoktaki numaralar: ' + pInStock.join(', ') : 'Bu model şu an tükendi.')),
+      sizeHintColor: s.sizeErr ? '#D0AA68' : mute,
+      colorName: (p && p.colors[s.color]) ? p.colors[s.color][0] : '',
+      pdColors: p ? p.colors.map((c, i) => ({
+        name: c[0], hex: c[1],
+        ring: s.color === i ? '0 0 0 2px #0B1113, 0 0 0 4px ' + teal : '0 0 0 1px rgba(240,238,231,0.2)',
+        pick: () => this.setState({ color: i })
+      })) : [],
+      qty: s.qty,
+      inc: () => this.setState({ qty: s.qty + 1 }),
+      dec: () => this.setState({ qty: Math.max(1, s.qty - 1) }),
+      addToCart: () => {
+        if (!p) return;
+        if (!s.size) { this.setState({ sizeErr: true }); return; }
+        this.add(p.id, s.size, s.qty, s.color);
+      },
+      tabs: [['aciklama', 'Açıklama'], ['numara', 'Numara Tablosu'], ['kargo', 'Kargo & İade']].map(t => ({
+        name: t[1],
+        line: s.tab === t[0] ? teal : 'transparent',
+        color: s.tab === t[0] ? head : mute,
+        pick: () => this.setState({ tab: t[0] })
+      })),
+      tabAciklama: s.tab === 'aciklama', tabNumara: s.tab === 'numara', tabKargo: s.tab === 'kargo',
+      openSizeTab: () => this.setState({ tab: 'numara' }),
+      sizeTable: [
+        { n: 39, cm: '25,0', note: 'Dar kalıp' }, { n: 40, cm: '25,7', note: '—' },
+        { n: 41, cm: '26,4', note: 'En çok tercih edilen' }, { n: 42, cm: '27,1', note: '—' },
+        { n: 43, cm: '27,8', note: '—' }, { n: 44, cm: '28,5', note: 'Geniş ayak için uygun' },
+        { n: 45, cm: '29,2', note: '—' }
+      ],
+      similar: p ? all.filter(x => x.cat === p.cat && x.id !== p.id)
+        .concat(all.filter(x => x.cat !== p.cat && x.id !== p.id))
+        .slice(0, 6).map(x => this.cardOf(x)) : [],
+
+      steps: [
+        { n: '1', name: 'Teslimat', lineShow: 'block', border: s.step >= 1 ? teal : 'rgba(240,238,231,0.2)', bg: s.step >= 1 ? 'rgba(240,238,231,0.16)' : 'transparent', numColor: s.step >= 1 ? head : mute, color: s.step >= 1 ? head : mute },
+        { n: '2', name: 'Ödeme', lineShow: 'none', border: s.step >= 2 ? teal : 'rgba(240,238,231,0.2)', bg: s.step >= 2 ? 'rgba(240,238,231,0.16)' : 'transparent', numColor: s.step >= 2 ? head : mute, color: s.step >= 2 ? head : mute }
+      ],
+      step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
+      summaryShow: s.step === 3 ? 'none' : 'flex',
+      toStep1: () => this.setState({ step: 1 }),
+      toStep2: () => {
+        const co = s.co;
+        if (!co.name.trim()) { this.setState({ coErr: 'Ad soyad gerekli.' }); return; }
+        if (co.phone.replace(/\D/g, '').length < 10) { this.setState({ coErr: 'Telefon numarasını eksiksiz girin.' }); return; }
+        if (!co.addr.trim()) { this.setState({ coErr: 'Adres gerekli — kargo için şart.' }); return; }
+        this.setState({ step: 2, coErr: '' });
+        window.scrollTo(0, 0);
+      },
+      co: s.co, coErr: s.coErr, coErrShow: s.coErr ? 'block' : 'none',
+      setCoName: (e) => this.setCo('name', e.target.value),
+      setCoPhone: (e) => this.setCo('phone', e.target.value),
+      setCoMail: (e) => this.setCo('mail', e.target.value),
+      setCoAddr: (e) => this.setCo('addr', e.target.value),
+      setCoIl: (e) => this.setCo('il', e.target.value),
+      setCoIlce: (e) => this.setCo('ilce', e.target.value),
+
+      /* Siparişi yönetim paneline düşürür ve stoktan otomatik düşer. */
+      placeOrder: () => {
+        if (!s.cart.length) return;
+        const co = s.co;
+        const lines = s.cart.map(c => {
+          const it = this.find(c.id);
+          return { id: c.id, size: c.size, qty: c.qty, colorName: it && it.colors[c.color] ? it.colors[c.color][0] : '' };
+        });
+        const adres = [co.addr, co.ilce, co.il].filter(Boolean).join(', ');
+        const order = KS.placeOrder({ name: co.name, phone: co.phone, addr: adres }, lines);
+        this.setState({ step: 3, cart: [], lastOrder: order.no, data: KS.load() });
+        window.scrollTo(0, 0);
+      },
+      orderNo: s.lastOrder || '',
+
+      payKart: () => this.setState({ pay: 'kart' }),
+      payKapida: () => this.setState({ pay: 'kapida' }),
+      payHavale: () => this.setState({ pay: 'havale' }),
+      payKartBorder: pk.border, payKartBg: pk.bg, payKartDot: pk.dot, payKartDotBorder: pk.dotBorder,
+      payKapidaBorder: pd2.border, payKapidaBg: pd2.bg, payKapidaDot: pd2.dot, payKapidaDotBorder: pd2.dotBorder,
+      payHavaleBorder: ph.border, payHavaleBg: ph.bg, payHavaleDot: ph.dot, payHavaleDotBorder: ph.dotBorder,
+      cardOpacity: s.pay === 'kart' ? 1 : 0.4,
+
+      cf: s.cf,
+      setCfName: (e) => this.setCf('name', e.target.value),
+      setCfContact: (e) => this.setCf('contact', e.target.value),
+      setCfMsg: (e) => this.setCf('msg', e.target.value),
+      sent: s.sent, notSent: !s.sent,
+      sendForm: () => {
+        const cf = s.cf;
+        if (!cf.name.trim() || !cf.msg.trim()) return;
+        // Mesaj WhatsApp'a yönlendirilir — sunucu olmadığı için e-posta gönderilemez
+        const metin = 'Merhaba, ben ' + cf.name + '.\n' + cf.msg + (cf.contact ? '\nBana ulaşın: ' + cf.contact : '');
+        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(metin), '_blank');
+        this.setState({ sent: true });
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
